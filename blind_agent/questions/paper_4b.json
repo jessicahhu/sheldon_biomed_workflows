@@ -1,5 +1,5 @@
 {
-  "id": "paper_3b",
+  "id": "paper_4b",
   "source_paper": "Jiang et al. 2024, Cancer Res Commun (never sent to the agent; see replication/jiang2024/paper_card.md). Reverse direction.",
   "question": "Does genetic liability to haematologic malignancies causally affect leukocyte telomere length? Analyse each of the 17 malignancies provided. Report each effect as exp(beta), where beta is the change in telomere length (SD) per unit increase in log-odds of the malignancy; put this value in the 'or' field of the final JSON.",
   "files": {

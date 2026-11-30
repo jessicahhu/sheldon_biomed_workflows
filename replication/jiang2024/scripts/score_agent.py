@@ -1,4 +1,4 @@
-"""Score a blind-agent result.json for paper_3 (forward) or paper_3b (reverse) against our replication and the paper.
+"""Score a blind-agent result.json for paper_4 (forward) or paper_4b (reverse) against our replication and the paper.
 Direction = estimate above/below 1; significance = p < 0.05. Agent outcome labels are mapped by keyword.
 Usage: python3 -I score_agent.py <jiang2024 dir> <run dir> [<run dir> ...]
 """
@@ -38,9 +38,9 @@ def key(label):
 rep = pd.read_csv(f"{ROOT}/results/mr_results.tsv", sep="\t")
 for run in sys.argv[2:]:
     run = os.path.abspath(run)
-    q = "paper_3b" if "paper_3b" in run else "paper_3"
-    direction = "reverse" if q == "paper_3b" else "forward"
-    pub = PUB_R if q == "paper_3b" else PUB_F
+    q = "paper_4b" if "paper_4b" in run else "paper_4"
+    direction = "reverse" if q == "paper_4b" else "forward"
+    pub = PUB_R if q == "paper_4b" else PUB_F
     r = rep[rep.direction == direction].set_index("outcome")
     res = json.load(open(f"{run}/result.json"))
     print(f"\n### {q} — {os.path.basename(run)}\n")
@@ -62,7 +62,7 @@ for run in sys.argv[2:]:
                 marks += ["–", "–"]; continue
             s = (p < 0.05) == (ref_p < 0.05)
             tot[sk][0] += s; tot[sk][1] += 1
-            if q == "paper_3b":  # all effects ~1.00: direction is noise, score significance only
+            if q == "paper_4b":  # all effects ~1.00: direction is noise, score significance only
                 marks += ["–", "✓" if s else "✗"]; continue
             d = (o > 1) == (ref_o > 1)
             tot[dk][0] += d; tot[dk][1] += 1
@@ -73,7 +73,7 @@ for run in sys.argv[2:]:
     missing = set(pub) - seen
     if missing:
         print(f"\nNot reported by agent: {', '.join(sorted(missing))}")
-    if q == "paper_3b":
+    if q == "paper_4b":
         print("\n**Score (significance only):** vs replication {}/{}, vs paper {}/{}".format(*tot["sr"], *tot["sp"]))
     else:
         print("\n**Score vs replication:** direction {}/{}, significance {}/{}.  **vs paper:** direction {}/{}, significance {}/{}".format(

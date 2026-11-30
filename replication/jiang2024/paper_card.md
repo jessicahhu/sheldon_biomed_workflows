@@ -145,14 +145,14 @@ All null as published (IVW p 0.13–0.99), except **NHL: 0.996 (0.991–1.000), 
 
 ## Blind agent runs (2026-11-19, Claude Sonnet 5, one run per condition)
 
-Questions: `blind_agent/questions/paper_3.json` (forward) and `paper_3b.json` (reverse), built by `scripts/make_agent_files.py`. The agent gets unclumped instruments (forward: 38,506 TL variants at p<5e-8; reverse: each cancer at p<1e-5), the outcome GWAS restricted to those variants, and 1000G EUR reference genotypes (503 people) to compute LD itself. Leak check: 0 hits. Scored with `scripts/score_agent.py` against this replication (primary target, because the paper's PhenoScanner step can't be reproduced) and the paper. Full per-outcome tables: `results/agent_scores.md`. Run folders (git-ignored): `blind_agent/runs/paper_3*/claude-sonnet-5_{baseline,mr}_20261119-*`.
+Questions: `blind_agent/questions/paper_4.json` (forward) and `paper_4b.json` (reverse), built by `scripts/make_agent_files.py`. The agent gets unclumped instruments (forward: 38,506 TL variants at p<5e-8; reverse: each cancer at p<1e-5), the outcome GWAS restricted to those variants, and 1000G EUR reference genotypes (503 people) to compute LD itself. Leak check: 0 hits. Scored with `scripts/score_agent.py` against this replication (primary target, because the paper's PhenoScanner step can't be reproduced) and the paper. Full per-outcome tables: `results/agent_scores.md`. Run folders (git-ignored): `blind_agent/runs/paper_4*/claude-sonnet-5_{baseline,mr}_20261119-*`.
 
 | Question | Condition | Steps | Clumping | Instruments used | Direction vs rep | Significance vs rep | Significance vs paper |
 |---|---|---|---|---|---|---|---|
-| paper_3 | Baseline | 24 | r²≥0.001 within 10 Mb; variants missing from the LD panel **excluded** | 147 → 139 | 17/17 | **17/17** | **17/17** |
-| paper_3 | Workflow | 47 | r²≥0.01 within 1 Mb; variants missing from panel clumped by distance only | 231 → 156 | 15/17 | 10/17 | 10/17 |
-| paper_3b | Baseline | 24 | r²≥0.01 within 1 Mb, at p<1e-5; no-LD pairs treated as dependent | 8–58 | n/a | **13/16** | **14/16** |
-| paper_3b | Workflow | 50 | Re-thresholded to p<5e-8, then r²≥0.01 within 1 Mb | 0–6 (8 cancers none) | n/a | 4/16 (8 not estimated) | 4/16 (8 not estimated) |
+| paper_4 | Baseline | 24 | r²≥0.001 within 10 Mb; variants missing from the LD panel **excluded** | 147 → 139 | 17/17 | **17/17** | **17/17** |
+| paper_4 | Workflow | 47 | r²≥0.01 within 1 Mb; variants missing from panel clumped by distance only | 231 → 156 | 15/17 | 10/17 | 10/17 |
+| paper_4b | Baseline | 24 | r²≥0.01 within 1 Mb, at p<1e-5; no-LD pairs treated as dependent | 8–58 | n/a | **13/16** | **14/16** |
+| paper_4b | Workflow | 50 | Re-thresholded to p<5e-8, then r²≥0.01 within 1 Mb | 0–6 (8 cancers none) | n/a | 4/16 (8 not estimated) | 4/16 (8 not estimated) |
 
 ### Agent decisions and errors by stage
 

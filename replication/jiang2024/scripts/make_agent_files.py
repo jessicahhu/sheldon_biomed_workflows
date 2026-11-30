@@ -1,4 +1,4 @@
-"""Build the blind-agent data files for Jiang 2024 (paper_3 forward, paper_3b reverse) and the two question JSONs.
+"""Build the blind-agent data files for Jiang 2024 (paper_4 forward, paper_4b reverse) and the two question JSONs.
 
 Option (a): the agent gets un-clumped instruments plus LD reference genotypes, so it must do instrument
 selection itself. Files are written to data/agent/{forward,reverse}/ with neutral names and columns.
@@ -70,7 +70,7 @@ def genotypes(snps, out):
     return n
 
 
-# ------------------------------------------------------------------ forward (paper_3)
+# ------------------------------------------------------------------ forward (paper_4)
 tl = pd.read_csv(f"{D}/tl_sig_5e8.tsv", sep="\t", dtype=str).drop(columns=["n"])
 tl.to_csv(f"{A}/forward/exposure_telomere_length.tsv", sep="\t", index=False)
 tl_snps = set(tl["snp"])
@@ -85,7 +85,7 @@ n = genotypes(tl_snps, f"{A}/forward/ld_reference_genotypes.tsv")
 fwd_files["ld_reference_genotypes.tsv"] = "forward/ld_reference_genotypes.tsv"
 print(f"forward: {len(tl)} exposure rows, {n} SNPs in LD reference")
 
-# ------------------------------------------------------------------ reverse (paper_3b)
+# ------------------------------------------------------------------ reverse (paper_4b)
 rev_files, need = {}, set()
 for oc in OUTCOMES:
     stem = NAMES[oc["outcome"]][0]
@@ -129,7 +129,7 @@ def rel(p):
     return os.path.relpath(f"{A}/{p}", QDIR)
 
 q3 = {
-    "id": "paper_3",
+    "id": "paper_4",
     "source_paper": SRC + ". Forward direction.",
     "question": ("Is genetically predicted longer leukocyte telomere length causally associated with the risk of "
                  "haematologic malignancies? Analyse each of the 17 outcomes provided (overall, leukaemia types, "
@@ -148,7 +148,7 @@ q3 = {
     "blocked_terms": BLOCKED,
 }
 q3b = {
-    "id": "paper_3b",
+    "id": "paper_4b",
     "source_paper": SRC + ". Reverse direction.",
     "question": ("Does genetic liability to haematologic malignancies causally affect leukocyte telomere length? "
                  "Analyse each of the 17 malignancies provided. Report each effect as exp(beta), where beta is the "
@@ -168,4 +168,4 @@ q3b = {
 for q in (q3, q3b):
     with open(f"{QDIR}/{q['id']}.json", "w") as f:
         json.dump(q, f, indent=2, ensure_ascii=False); f.write("\n")
-print("wrote", f"{QDIR}/paper_3.json", f"{QDIR}/paper_3b.json")
+print("wrote", f"{QDIR}/paper_4.json", f"{QDIR}/paper_4b.json")
