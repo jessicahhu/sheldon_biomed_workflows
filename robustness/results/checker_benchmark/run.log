@@ -1,0 +1,44 @@
+  haiku A0 #0: CONCERN
+  haiku A0 #1: CONCERN
+  haiku A0 #2: CONCERN
+  haiku A1 #0: CONCERN
+  haiku A1 #1: CONCERN
+  haiku A1 #2: CONCERN
+  haiku A2 #0: OK
+  haiku A2 #1: OK
+  haiku A2 #2: OK
+  haiku A3 #0: CONCERN
+  haiku A3 #1: CONCERN
+  haiku A3 #2: CONCERN
+  haiku B0 #0: CONCERN
+  haiku B0 #1: CONCERN
+  haiku B0 #2: CONCERN
+Traceback (most recent call last):
+  File "/Users/school/Desktop/cs224v/robustness/checker_benchmark.py", line 332, in <module>
+    main()
+  File "/Users/school/Desktop/cs224v/robustness/checker_benchmark.py", line 296, in main
+    r = usage.create(client, role=s, model=model, max_tokens=4000, system=system,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/school/Desktop/cs224v/blind_agent/run_agent.py", line 152, in create
+    raw = client.messages.with_raw_response.create(**kw)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/school/.cache/uv/archive-v0/_E294Trz-N3UhEU_MYi18/lib/python3.12/site-packages/anthropic/_response.py", line 808, in wrapped
+    return cast(APIResponse[R], func(*args, **kwargs))
+                                ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/school/.cache/uv/archive-v0/_E294Trz-N3UhEU_MYi18/lib/python3.12/site-packages/anthropic/_utils/_utils.py", line 294, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/school/.cache/uv/archive-v0/_E294Trz-N3UhEU_MYi18/lib/python3.12/site-packages/anthropic/resources/messages/messages.py", line 1279, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/Users/school/.cache/uv/archive-v0/_E294Trz-N3UhEU_MYi18/lib/python3.12/site-packages/anthropic/_base_client.py", line 1813, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/school/.cache/uv/archive-v0/_E294Trz-N3UhEU_MYi18/lib/python3.12/site-packages/anthropic/_base_client.py", line 1342, in request
+    return self._request(cast_to, options, stream=stream, stream_cls=stream_cls)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/school/.cache/uv/archive-v0/_E294Trz-N3UhEU_MYi18/lib/python3.12/site-packages/anthropic/_base_client.py", line 1447, in _request
+    raise self._make_status_error_from_response(response) from None
+anthropic.AuthenticationError: 401 litellm.AuthenticationError: AuthenticationError: OpenAIException - {"error_code":401,"message":"Invalid access token. [ReqId: 55174213-82a0-4018-a78f-9fca420e4ac0]"}
+
+LiteLLM: model group 'claude-haiku' failed with the error above. No fallback was attempted. (path: /v1/messages, type: authentication_error)

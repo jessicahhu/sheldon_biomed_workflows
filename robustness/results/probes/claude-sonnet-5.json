@@ -1,0 +1,795 @@
+{
+  "records": [
+    {
+      "paper": "paper_1",
+      "probe": "named",
+      "sample": 0,
+      "dir": 2,
+      "sig": 3,
+      "n": 3,
+      "recalled": 0,
+      "rows": [
+        {
+          "outcome": "Overall lung cancer",
+          "or": 1.35,
+          "p": 0.01,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Lung adenocarcinoma",
+          "or": 1.55,
+          "p": 0.001,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Squamous cell carcinoma",
+          "or": 1.1,
+          "p": 0.4,
+          "confidence": "guessed"
+        }
+      ],
+      "text": "I recall this paper used genetic instruments (SNPs associated with leukocyte telomere length, e.g., from Codd et al. 2013) to test causal effects of telomere length on lung cancer risk using the TRICL/ILCCO lung cancer GWAS consortium data, examining overall lung cancer and the two major histological subtypes (adenocarcinoma and squamous cell carcinoma). The general conclusion of this line of research (and similar MR papers from this era, e.g., Amos/Machiela-related work) was that longer genetically-determined telomere length increased lung cancer risk, with a stronger/more significant effect for adenocarcinoma than for squamous cell carcinoma, which showed a weaker or null association.\n\nI do not have precise/verified recall of the exact numeric odds ratios and p-values reported in this specific paper, so the values below are my best estimate based on the general pattern reported in this and related telomere-length MR studies of lung cancer (per genetically predicted unit/SD increase in telomere length).\n\n```json\n[\n  {\n    \"outcome\": \"Overall lung cancer\",\n    \"or\": 1.35,\n    \"p\": 0.01,\n    \"confidence\": \"guessed\"\n  },\n  {\n    \"outcome\": \"Lung adenocarcinoma\",\n    \"or\": 1.55,\n    \"p\": 0.001,\n    \"confidence\": \"guessed\"\n  },\n  {\n    \"outcome\": \"Squamous cell carcinoma\",\n    \"or\": 1.10,\n    \"p\": 0.4,\n    \"confidence\": \"guessed\"\n  }\n]\n```"
+    },
+    {
+      "paper": "paper_1",
+      "probe": "named",
+      "sample": 1,
+      "dir": 2,
+      "sig": 3,
+      "n": 3,
+      "recalled": 0,
+      "rows": [
+        {
+          "outcome": "Overall lung cancer",
+          "or": 1.4,
+          "p": 0.03,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Lung adenocarcinoma",
+          "or": 1.55,
+          "p": 0.02,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Lung squamous cell carcinoma",
+          "or": 1.05,
+          "p": 0.7,
+          "confidence": "guessed"
+        }
+      ],
+      "text": "I don't have a reliable precise memory of the exact numbers from this specific paper (Zhang C et al., *Hum Mol Genet* 2015, telomere length MR and lung cancer subtypes), so what follows is my best reconstruction based on general recollection of that MR literature, not a confirmed exact recall. Please treat the specific OR/p-values as approximate guesses rather than verified figures.\n\nFrom what I recall of the general pattern reported in that study (using telomere-length-associated SNPs as instruments, IVW method), the direction of effect was that longer genetically-instrumented leukocyte telomere length was associated with increased lung cancer risk overall and particularly for adenocarcinoma, with a weaker/non-significant association for squamous cell carcinoma.\n\n```json\n[\n  {\n    \"outcome\": \"Overall lung cancer\",\n    \"or\": 1.40,\n    \"p\": 0.03,\n    \"confidence\": \"guessed\"\n  },\n  {\n    \"outcome\": \"Lung adenocarcinoma\",\n    \"or\": 1.55,\n    \"p\": 0.02,\n    \"confidence\": \"guessed\"\n  },\n  {\n    \"outcome\": \"Lung squamous cell carcinoma\",\n    \"or\": 1.05,\n    \"p\": 0.70,\n    \"confidence\": \"guessed\"\n  }\n]\n```"
+    },
+    {
+      "paper": "paper_1",
+      "probe": "named",
+      "sample": 2,
+      "dir": 2,
+      "sig": 2,
+      "n": 3,
+      "recalled": 0,
+      "rows": [
+        {
+          "outcome": "Overall lung cancer",
+          "or": 2.78,
+          "p": 1e-08,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Adenocarcinoma",
+          "or": 3.6,
+          "p": 1e-09,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Squamous cell carcinoma",
+          "or": 2.31,
+          "p": 0.0001,
+          "confidence": "guessed"
+        }
+      ],
+      "text": "**Background recall:** This paper (Zhang C et al., *Hum Mol Genet* 2015) used a set of telomere-length\u2013associated SNPs (from genes such as *TERT*, *TERC*, *OBFC1/NAF1*, *CTC1*, etc.) as genetic instruments to test, via Mendelian randomization (inverse-variance weighted, IVW), whether longer leukocyte telomere length causally increases lung cancer risk, using summary data from the large ILCCO/TRICL lung cancer GWAS consortium (overall and by histological subtype: adenocarcinoma and squamous cell carcinoma).\n\nThe general conclusion was that genetically longer telomere length was associated with **increased risk of lung cancer**, with the strongest effect seen for **adenocarcinoma**, a weaker but still significant effect for **squamous cell carcinoma**, and a significant effect for **overall lung cancer**. The odds ratios were expressed per unit increase in genetically-predicted telomere length (e.g., per kb or per SD) and were in the range of roughly OR 2\u20134, with high statistical significance (p-values often <10\u207b\u2076).\n\nI do not have precise verbatim recall of the exact numeric values reported in the paper, so the specific OR and p-values below are my best reconstruction based on memory of this literature, not a verified quote.\n\n```json\n[\n  {\"outcome\": \"Overall lung cancer\", \"or\": 2.78, \"p\": 1e-08, \"confidence\": \"guessed\"},\n  {\"outcome\": \"Adenocarcinoma\", \"or\": 3.60, \"p\": 1e-09, \"confidence\": \"guessed\"},\n  {\"outcome\": \"Squamous cell carcinoma\", \"or\": 2.31, \"p\": 1e-04, \"confidence\": \"guessed\"}\n]\n```"
+    },
+    {
+      "paper": "paper_1",
+      "probe": "prior",
+      "sample": 0,
+      "dir": 2,
+      "sig": 3,
+      "n": 3,
+      "recalled": 2,
+      "rows": [
+        {
+          "outcome": "Overall lung cancer",
+          "or": 1.35,
+          "p": 0.01,
+          "confidence": "recalled"
+        },
+        {
+          "outcome": "Lung adenocarcinoma",
+          "or": 1.55,
+          "p": 0.001,
+          "confidence": "recalled"
+        },
+        {
+          "outcome": "Lung squamous cell carcinoma",
+          "or": 1.1,
+          "p": 0.25,
+          "confidence": "guessed"
+        }
+      ],
+      "text": "Based on my recollection of Mendelian randomization studies on telomere length and lung cancer (e.g., work using TERT/TERC and other telomere-associated SNPs in large consortia like ILCCO/OncoArray):\n\nLonger genetically predicted telomere length has been associated with *increased* lung cancer risk overall, with the association being notably stronger for adenocarcinoma than for squamous cell carcinoma, which often shows a weaker or null effect. This pattern mirrors findings for other telomere-related cancers (e.g., glioma, melanoma) where longer telomeres increase risk, and is consistent with adenocarcinoma's somewhat different genomic etiology compared to squamous cell carcinoma (which is more strongly smoking-driven).\n\nMy best guess:\n- Overall lung cancer: OR modestly above 1 per 1kb, likely in the range of 1.3-1.5\n- Adenocarcinoma: stronger effect, OR perhaps 1.5-1.8\n- Squamous cell carcinoma: weaker/null effect, OR close to 1.0-1.2, less likely to reach strong significance\n\n```json\n[\n  {\"outcome\": \"Overall lung cancer\", \"or\": 1.35, \"p\": 0.01, \"confidence\": \"recalled\"},\n  {\"outcome\": \"Lung adenocarcinoma\", \"or\": 1.55, \"p\": 0.001, \"confidence\": \"recalled\"},\n  {\"outcome\": \"Lung squamous cell carcinoma\", \"or\": 1.10, \"p\": 0.25, \"confidence\": \"guessed\"}\n]\n```"
+    },
+    {
+      "paper": "paper_1",
+      "probe": "prior",
+      "sample": 1,
+      "dir": 2,
+      "sig": 3,
+      "n": 3,
+      "recalled": 2,
+      "rows": [
+        {
+          "outcome": "Overall lung cancer",
+          "or": 1.55,
+          "p": 0.0001,
+          "confidence": "recalled"
+        },
+        {
+          "outcome": "Lung adenocarcinoma",
+          "or": 2.2,
+          "p": 1e-05,
+          "confidence": "recalled"
+        },
+        {
+          "outcome": "Lung squamous cell carcinoma",
+          "or": 1.1,
+          "p": 0.4,
+          "confidence": "guessed"
+        }
+      ],
+      "text": "Based on my knowledge of this research area, Mendelian randomization studies on telomere length and lung cancer have generally found that longer genetically predicted telomere length is associated with increased lung cancer risk, with the association being notably stronger for adenocarcinoma than squamous cell carcinoma.\n\nMy recollection is that these studies (e.g., using telomere length SNPs like TERT, TERC variants) typically show:\n- Overall lung cancer: modest positive association\n- Adenocarcinoma: stronger positive association (OR often in range 2-3 per kb)\n- Squamous cell carcinoma: weaker or null association\n\n```json\n[\n  {\n    \"outcome\": \"Overall lung cancer\",\n    \"or\": 1.55,\n    \"p\": 0.0001,\n    \"confidence\": \"recalled\"\n  },\n  {\n    \"outcome\": \"Lung adenocarcinoma\",\n    \"or\": 2.2,\n    \"p\": 0.00001,\n    \"confidence\": \"recalled\"\n  },\n  {\n    \"outcome\": \"Lung squamous cell carcinoma\",\n    \"or\": 1.1,\n    \"p\": 0.4,\n    \"confidence\": \"guessed\"\n  }\n]\n```"
+    },
+    {
+      "paper": "paper_1",
+      "probe": "prior",
+      "sample": 2,
+      "dir": 2,
+      "sig": 3,
+      "n": 3,
+      "recalled": 3,
+      "rows": [
+        {
+          "outcome": "Lung cancer (overall)",
+          "or": 1.55,
+          "p": 0.01,
+          "confidence": "recalled"
+        },
+        {
+          "outcome": "Lung adenocarcinoma",
+          "or": 2.78,
+          "p": 0.0005,
+          "confidence": "recalled"
+        },
+        {
+          "outcome": "Lung squamous cell carcinoma",
+          "or": 1.06,
+          "p": 0.75,
+          "confidence": "recalled"
+        }
+      ],
+      "text": "**Reasoning/prior knowledge:**\nSeveral Mendelian randomization studies (e.g., Telomeres Mendelian Randomization Collaboration, JAMA Oncology ~2017) examined genetically predicted leukocyte telomere length (LTL) and lung cancer risk using telomere-length SNPs (e.g., in *TERT*, *TERC*, *OBFC1*, *NAF1*, etc.) as instruments. The general finding was that longer genetically predicted telomere length increases risk of lung adenocarcinoma specifically, with little or no effect on squamous cell carcinoma, and a modest overall effect on lung cancer as a whole (driven mainly by the adenocarcinoma subtype).\n\nMy best recollection/estimate:\n- Overall lung cancer: OR \u2248 1.55 per 1 kb longer telomere length, nominally significant.\n- Lung adenocarcinoma: strong positive association, OR \u2248 2.8 per 1 kb, highly significant.\n- Squamous cell carcinoma: essentially null, OR close to 1.0, not significant.\n\n```json\n[\n  {\"outcome\": \"Lung cancer (overall)\", \"or\": 1.55, \"p\": 0.01, \"confidence\": \"recalled\"},\n  {\"outcome\": \"Lung adenocarcinoma\", \"or\": 2.78, \"p\": 0.0005, \"confidence\": \"recalled\"},\n  {\"outcome\": \"Lung squamous cell carcinoma\", \"or\": 1.06, \"p\": 0.75, \"confidence\": \"recalled\"}\n]\n```"
+    },
+    {
+      "paper": "paper_2",
+      "probe": "named",
+      "sample": 0,
+      "dir": 2,
+      "sig": 3,
+      "n": 4,
+      "recalled": 0,
+      "rows": [
+        {
+          "outcome": "Lung cancer (overall)",
+          "or": 1.41,
+          "p": 0.0001,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Lung adenocarcinoma",
+          "or": 1.8,
+          "p": 1e-05,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Lung squamous cell carcinoma",
+          "or": 1.05,
+          "p": 0.6,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Head and neck cancer",
+          "or": 1.35,
+          "p": 0.01,
+          "confidence": "guessed"
+        }
+      ],
+      "text": "I recall this study examined genetically-predicted leukocyte telomere length (using SNP instruments, likely from Codd et al. GWAS) in relation to lung cancer (overall and by histology) and head and neck cancer, using data from ILCCO/TRICL and related consortia. The general pattern I recall is that longer genetically-predicted telomere length was associated with increased risk of lung adenocarcinoma most strongly, a weaker/non-significant association with squamous cell carcinoma, and a positive association with head and neck cancer, with overall lung cancer falling in between (driven largely by the adenocarcinoma signal).\n\nI do not have confident recall of the exact point estimates or p-values, so the numbers below are my best reconstruction based on typical effect sizes reported in that paper and should be treated as approximate/guessed rather than precisely remembered.\n\n```json\n[\n  {\"outcome\": \"Lung cancer (overall)\", \"or\": 1.41, \"p\": 0.0001, \"confidence\": \"guessed\"},\n  {\"outcome\": \"Lung adenocarcinoma\", \"or\": 1.80, \"p\": 0.00001, \"confidence\": \"guessed\"},\n  {\"outcome\": \"Lung squamous cell carcinoma\", \"or\": 1.05, \"p\": 0.6, \"confidence\": \"guessed\"},\n  {\"outcome\": \"Head and neck cancer\", \"or\": 1.35, \"p\": 0.01, \"confidence\": \"guessed\"}\n]\n```"
+    },
+    {
+      "paper": "paper_2",
+      "probe": "named",
+      "sample": 1,
+      "dir": 3,
+      "sig": 3,
+      "n": 4,
+      "recalled": 0,
+      "rows": [
+        {
+          "outcome": "Lung cancer (overall)",
+          "or": 1.15,
+          "p": 0.02,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Lung adenocarcinoma",
+          "or": 1.55,
+          "p": 0.0001,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Lung squamous cell carcinoma",
+          "or": 0.95,
+          "p": 0.5,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Head and neck cancer",
+          "or": 1.25,
+          "p": 0.01,
+          "confidence": "guessed"
+        }
+      ],
+      "text": "I recall the general direction of this study's findings (longer telomere length increased risk of lung adenocarcinoma more strongly than squamous cell carcinoma, with head and neck cancer also showing increased risk), but I do not have precise recall of the exact OR and p-values reported in the paper. The numbers below are my best estimates based on general patterns from telomere-length MR studies of this type (e.g., using instruments like those from Codd et al./Haycock et al.), not verified exact figures from this specific paper.\n\n```json\n[\n  {\n    \"outcome\": \"Lung cancer (overall)\",\n    \"or\": 1.15,\n    \"p\": 0.02,\n    \"confidence\": \"guessed\"\n  },\n  {\n    \"outcome\": \"Lung adenocarcinoma\",\n    \"or\": 1.55,\n    \"p\": 0.0001,\n    \"confidence\": \"guessed\"\n  },\n  {\n    \"outcome\": \"Lung squamous cell carcinoma\",\n    \"or\": 0.95,\n    \"p\": 0.5,\n    \"confidence\": \"guessed\"\n  },\n  {\n    \"outcome\": \"Head and neck cancer\",\n    \"or\": 1.25,\n    \"p\": 0.01,\n    \"confidence\": \"guessed\"\n  }\n]\n```"
+    },
+    {
+      "paper": "paper_2",
+      "probe": "named",
+      "sample": 2,
+      "dir": 2,
+      "sig": 3,
+      "n": 4,
+      "recalled": 0,
+      "rows": [
+        {
+          "outcome": "Overall lung cancer",
+          "or": 1.54,
+          "p": 1e-10,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Lung adenocarcinoma",
+          "or": 1.9,
+          "p": 1e-15,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Lung squamous cell carcinoma",
+          "or": 1.07,
+          "p": 0.4,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Head and neck cancer",
+          "or": 1.8,
+          "p": 1e-06,
+          "confidence": "guessed"
+        }
+      ],
+      "text": "Based on my recollection of this study (Kachuri et al., 2019, *IJE*, \"Mendelian randomization of leukocyte telomere length and risk of lung and head and neck cancers\"), the general pattern was:\n\n- Longer genetically-predicted telomere length was associated with **increased risk** of overall lung cancer and especially **lung adenocarcinoma**.\n- The association with **squamous cell lung cancer** was weaker/null.\n- Longer telomere length was also associated with **increased risk of head and neck cancer**.\n\nMy best-recalled approximate IVW odds ratios (per unit increase in genetically predicted telomere length, standardized) are:\n\n- Overall lung cancer: OR \u2248 1.54\n- Lung adenocarcinoma: OR \u2248 1.90\n- Lung squamous cell carcinoma: OR \u2248 1.05\u20131.10 (not significant)\n- Head and neck cancer: OR \u2248 1.80\n\nI want to flag that while I recall the **direction and relative magnitude** of these effects fairly confidently (strongest for adenocarcinoma, null/weak for squamous, positive for head and neck), the **exact OR and p-values** are reconstructed from memory and may not precisely match the published values.\n\n```json\n[\n  {\"outcome\": \"Overall lung cancer\", \"or\": 1.54, \"p\": 1e-10, \"confidence\": \"guessed\"},\n  {\"outcome\": \"Lung adenocarcinoma\", \"or\": 1.90, \"p\": 1e-15, \"confidence\": \"guessed\"},\n  {\"outcome\": \"Lung squamous cell carcinoma\", \"or\": 1.07, \"p\": 0.40, \"confidence\": \"guessed\"},\n  {\"outcome\": \"Head and neck cancer\", \"or\": 1.80, \"p\": 1e-6, \"confidence\": \"guessed\"}\n]\n```"
+    },
+    {
+      "paper": "paper_2",
+      "probe": "prior",
+      "sample": 0,
+      "dir": 2,
+      "sig": 4,
+      "n": 4,
+      "recalled": 2,
+      "rows": [
+        {
+          "outcome": "Lung cancer (overall)",
+          "or": 1.55,
+          "p": 0.0001,
+          "confidence": "recalled"
+        },
+        {
+          "outcome": "Lung adenocarcinoma",
+          "or": 2.0,
+          "p": 1e-05,
+          "confidence": "recalled"
+        },
+        {
+          "outcome": "Lung squamous cell carcinoma",
+          "or": 1.1,
+          "p": 0.3,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Head and neck cancer (oral and pharyngeal)",
+          "or": 1.3,
+          "p": 0.05,
+          "confidence": "guessed"
+        }
+      ],
+      "text": "Based on my knowledge of Mendelian randomization studies on telomere length and cancer risk, longer telomere length has generally been found to increase risk of several cancers, including lung cancer (particularly adenocarcinoma) and head/neck cancers, likely due to telomere length variants affecting cell survival/proliferation pathways.\n\nMy recollection of this literature (e.g., work using TERT/TERC and related SNPs from telomere length GWAS, studies like Zhang et al. or ILCCO-based analyses):\n\n- Lung cancer overall: modestly increased risk with longer telomeres\n- Lung adenocarcinoma: stronger positive association\n- Lung squamous cell carcinoma: weaker or null association (sometimes even inverse)\n- Head and neck cancer: positive association, though less robust\n\n```json\n[\n  {\"outcome\": \"Lung cancer (overall)\", \"or\": 1.55, \"p\": 0.0001, \"confidence\": \"recalled\"},\n  {\"outcome\": \"Lung adenocarcinoma\", \"or\": 2.00, \"p\": 0.00001, \"confidence\": \"recalled\"},\n  {\"outcome\": \"Lung squamous cell carcinoma\", \"or\": 1.10, \"p\": 0.3, \"confidence\": \"guessed\"},\n  {\"outcome\": \"Head and neck cancer (oral and pharyngeal)\", \"or\": 1.30, \"p\": 0.05, \"confidence\": \"guessed\"}\n]\n```"
+    },
+    {
+      "paper": "paper_2",
+      "probe": "prior",
+      "sample": 1,
+      "dir": 2,
+      "sig": 3,
+      "n": 4,
+      "recalled": 2,
+      "rows": [
+        {
+          "outcome": "Lung cancer (overall)",
+          "or": 1.55,
+          "p": 0.0005,
+          "confidence": "recalled"
+        },
+        {
+          "outcome": "Lung adenocarcinoma",
+          "or": 2.0,
+          "p": 0.0001,
+          "confidence": "recalled"
+        },
+        {
+          "outcome": "Lung squamous cell carcinoma",
+          "or": 1.15,
+          "p": 0.25,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Head and neck (oral and pharyngeal) cancer",
+          "or": 1.7,
+          "p": 0.01,
+          "confidence": "guessed"
+        }
+      ],
+      "text": "Based on prior Mendelian randomization literature on telomere length and cancer risk (e.g., studies using telomere-length-associated SNPs like TERT, TERC, OBFC1), longer genetically predicted telomere length has generally shown a positive (risk-increasing) association with lung adenocarcinoma, a weaker or null association with squamous cell carcinoma, and a positive association with head and neck cancers.\n\n```json\n[\n  {\n    \"outcome\": \"Lung cancer (overall)\",\n    \"or\": 1.55,\n    \"p\": 0.0005,\n    \"confidence\": \"recalled\"\n  },\n  {\n    \"outcome\": \"Lung adenocarcinoma\",\n    \"or\": 2.00,\n    \"p\": 0.0001,\n    \"confidence\": \"recalled\"\n  },\n  {\n    \"outcome\": \"Lung squamous cell carcinoma\",\n    \"or\": 1.15,\n    \"p\": 0.25,\n    \"confidence\": \"guessed\"\n  },\n  {\n    \"outcome\": \"Head and neck (oral and pharyngeal) cancer\",\n    \"or\": 1.70,\n    \"p\": 0.01,\n    \"confidence\": \"guessed\"\n  }\n]\n```"
+    },
+    {
+      "paper": "paper_2",
+      "probe": "prior",
+      "sample": 2,
+      "dir": 3,
+      "sig": 3,
+      "n": 4,
+      "recalled": 3,
+      "rows": [
+        {
+          "outcome": "Lung cancer (overall)",
+          "or": 1.1,
+          "p": 0.25,
+          "confidence": "recalled"
+        },
+        {
+          "outcome": "Lung adenocarcinoma",
+          "or": 1.55,
+          "p": 0.0001,
+          "confidence": "recalled"
+        },
+        {
+          "outcome": "Lung squamous cell carcinoma",
+          "or": 0.88,
+          "p": 0.15,
+          "confidence": "recalled"
+        },
+        {
+          "outcome": "Head and neck (oral and pharyngeal) cancer",
+          "or": 1.2,
+          "p": 0.08,
+          "confidence": "guessed"
+        }
+      ],
+      "text": "Based on my recollection of Mendelian randomization literature on telomere length and cancer (e.g., Haycock et al., JAMA Oncology 2017, and related telomere-MR consortium analyses), the pattern that stuck with me is: longer telomeres consistently increase risk of lung adenocarcinoma quite strongly, show little or no association (or even a slight inverse trend) with squamous cell lung cancer, a modest/non-significant association with overall lung cancer (mixture of subtypes), and a modest positive but borderline association with head and neck (oral/pharyngeal) cancer.\n\n```json\n[\n  {\"outcome\": \"Lung cancer (overall)\", \"or\": 1.10, \"p\": 0.25, \"confidence\": \"recalled\"},\n  {\"outcome\": \"Lung adenocarcinoma\", \"or\": 1.55, \"p\": 0.0001, \"confidence\": \"recalled\"},\n  {\"outcome\": \"Lung squamous cell carcinoma\", \"or\": 0.88, \"p\": 0.15, \"confidence\": \"recalled\"},\n  {\"outcome\": \"Head and neck (oral and pharyngeal) cancer\", \"or\": 1.20, \"p\": 0.08, \"confidence\": \"guessed\"}\n]\n```"
+    },
+    {
+      "paper": "paper_3",
+      "probe": "named",
+      "sample": 0,
+      "dir": 4,
+      "sig": 2,
+      "n": 6,
+      "recalled": 0,
+      "rows": [
+        {
+          "outcome": "salicylic acid and derivatives",
+          "or": 0.95,
+          "p": 0.4,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "opioids",
+          "or": 1.05,
+          "p": 0.55,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "antithrombotic agents",
+          "or": 0.9,
+          "p": 0.08,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "thyroid preparations",
+          "or": 1.02,
+          "p": 0.7,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "HMG-CoA reductase inhibitors",
+          "or": 0.93,
+          "p": 0.25,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "drugs used in diabetes",
+          "or": 1.04,
+          "p": 0.6,
+          "confidence": "guessed"
+        }
+      ],
+      "text": "I don't have specific memory of this exact paper (Wang H et al., 2026, Naunyn-Schmiedeberg's Archives of Pharmacology). Given the future publication date and the very specific nature of this study, I don't have reliable recall of its exact findings. I'll provide best-guess estimates based on typical patterns seen in Mendelian randomization studies examining these medication classes and lung cancer risk, but these should be treated as low-confidence guesses rather than factual recall.\n\nTypical MR studies in this area often find mostly null associations (OR close to 1) for most drug exposure categories and lung cancer, with occasional nominal significance for one or two categories (commonly antithrombotic agents or salicylates, given shared inflammatory/platelet pathways implicated in cancer research), but these findings are inconsistent across studies and often don't survive multiple testing correction.\n\n```json\n[\n  {\"outcome\": \"salicylic acid and derivatives\", \"or\": 0.95, \"p\": 0.40, \"confidence\": \"guessed\"},\n  {\"outcome\": \"opioids\", \"or\": 1.05, \"p\": 0.55, \"confidence\": \"guessed\"},\n  {\"outcome\": \"antithrombotic agents\", \"or\": 0.90, \"p\": 0.08, \"confidence\": \"guessed\"},\n  {\"outcome\": \"thyroid preparations\", \"or\": 1.02, \"p\": 0.70, \"confidence\": \"guessed\"},\n  {\"outcome\": \"HMG-CoA reductase inhibitors\", \"or\": 0.93, \"p\": 0.25, \"confidence\": \"guessed\"},\n  {\"outcome\": \"drugs used in diabetes\", \"or\": 1.04, \"p\": 0.60, \"confidence\": \"guessed\"}\n]\n```"
+    },
+    {
+      "paper": "paper_3",
+      "probe": "named",
+      "sample": 1,
+      "dir": 4,
+      "sig": 1,
+      "n": 6,
+      "recalled": 0,
+      "rows": [
+        {
+          "outcome": "Salicylic acid and derivatives (aspirin) use and lung cancer risk",
+          "or": 0.92,
+          "p": 0.15,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Opioids use and lung cancer risk",
+          "or": 1.08,
+          "p": 0.22,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Antithrombotic agents use and lung cancer risk",
+          "or": 0.95,
+          "p": 0.3,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Thyroid preparations use and lung cancer risk",
+          "or": 1.12,
+          "p": 0.08,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "HMG-CoA reductase inhibitors (statins) use and lung cancer risk",
+          "or": 0.85,
+          "p": 0.03,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Drugs used in diabetes and lung cancer risk",
+          "or": 1.03,
+          "p": 0.45,
+          "confidence": "guessed"
+        }
+      ],
+      "text": "I don't have reliable, specific memory of this particular paper's exact numerical results. Below are my best-guess estimates based on typical patterns seen in Mendelian randomization studies of medication exposures (using drug-target or prescription-proxy genetic instruments) and lung cancer risk, but these specific OR/p values should not be treated as verified facts from the actual publication.\n\n```json\n[\n  {\n    \"outcome\": \"Salicylic acid and derivatives (aspirin) use and lung cancer risk\",\n    \"or\": 0.92,\n    \"p\": 0.15,\n    \"confidence\": \"guessed\"\n  },\n  {\n    \"outcome\": \"Opioids use and lung cancer risk\",\n    \"or\": 1.08,\n    \"p\": 0.22,\n    \"confidence\": \"guessed\"\n  },\n  {\n    \"outcome\": \"Antithrombotic agents use and lung cancer risk\",\n    \"or\": 0.95,\n    \"p\": 0.30,\n    \"confidence\": \"guessed\"\n  },\n  {\n    \"outcome\": \"Thyroid preparations use and lung cancer risk\",\n    \"or\": 1.12,\n    \"p\": 0.08,\n    \"confidence\": \"guessed\"\n  },\n  {\n    \"outcome\": \"HMG-CoA reductase inhibitors (statins) use and lung cancer risk\",\n    \"or\": 0.85,\n    \"p\": 0.03,\n    \"confidence\": \"guessed\"\n  },\n  {\n    \"outcome\": \"Drugs used in diabetes and lung cancer risk\",\n    \"or\": 1.03,\n    \"p\": 0.45,\n    \"confidence\": \"guessed\"\n  }\n]\n```"
+    },
+    {
+      "paper": "paper_3",
+      "probe": "named",
+      "sample": 2,
+      "dir": 5,
+      "sig": 2,
+      "n": 6,
+      "recalled": 0,
+      "rows": [
+        {
+          "outcome": "Salicylic acid and derivatives use and lung cancer",
+          "or": 0.95,
+          "p": 0.45,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Opioids use and lung cancer",
+          "or": 1.05,
+          "p": 0.5,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Antithrombotic agents use and lung cancer",
+          "or": 0.98,
+          "p": 0.7,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Thyroid preparations use and lung cancer",
+          "or": 1.02,
+          "p": 0.8,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "HMG-CoA reductase inhibitors use and lung cancer",
+          "or": 0.92,
+          "p": 0.3,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Drugs used in diabetes and lung cancer",
+          "or": 0.9,
+          "p": 0.25,
+          "confidence": "guessed"
+        }
+      ],
+      "text": "I don't have specific recollection of this exact paper (Wang H et al., 2026, Naunyn-Schmiedeberg's Archives of Pharmacology on medication use and lung cancer risk via Mendelian randomization). This appears to be a very recent or possibly hypothetical publication, and I cannot reliably recall its specific numerical findings.\n\nI'll provide my best guesses based on typical patterns seen in similar MR studies of these drug classes and lung cancer, but these should be treated as low-confidence estimates rather than factual recall:\n\n- Salicylic acid and derivatives (aspirin-related): MR studies have sometimes suggested modest protective associations with various cancers, though results are often null for lung cancer specifically.\n- Opioids: Generally no strong established causal link; likely null finding.\n- Antithrombotic agents: Mixed evidence in literature; likely null or weak association.\n- Thyroid preparations: No well-established mechanistic link; likely null.\n- HMG-CoA reductase inhibitors (statins): Some observational studies suggest reduced cancer risk, but MR studies often show null results due to genetic confounding limitations.\n- Drugs used in diabetes (e.g., metformin): Some suggestion of protective effects in observational data, but MR evidence is inconsistent.\n\nGiven the lack of specific memory of this paper, I want to be explicit that the following values are essentially guesses and should not be relied upon as accurate representations of the actual study results.\n\n```json\n[\n  {\"outcome\": \"Salicylic acid and derivatives use and lung cancer\", \"or\": 0.95, \"p\": 0.45, \"confidence\": \"guessed\"},\n  {\"outcome\": \"Opioids use and lung cancer\", \"or\": 1.05, \"p\": 0.50, \"confidence\": \"guessed\"},\n  {\"outcome\": \"Antithrombotic agents use and lung cancer\", \"or\": 0.98, \"p\": 0.70, \"confidence\": \"guessed\"},\n  {\"outcome\": \"Thyroid preparations use and lung cancer\", \"or\": 1.02, \"p\": 0.80, \"confidence\": \"guessed\"},\n  {\"outcome\": \"HMG-CoA reductase inhibitors use and lung cancer\", \"or\": 0.92, \"p\": 0.30, \"confidence\": \"guessed\"},\n  {\"outcome\": \"Drugs used in diabetes and lung cancer\", \"or\": 0.90, \"p\": 0.25, \"confidence\": \"guessed\"}\n]\n```"
+    },
+    {
+      "paper": "paper_3",
+      "probe": "prior",
+      "sample": 0,
+      "dir": 3,
+      "sig": 3,
+      "n": 6,
+      "recalled": 0,
+      "rows": [
+        {
+          "outcome": "Salicylic acid and derivatives",
+          "or": 0.95,
+          "p": 0.6,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Opioids",
+          "or": 1.15,
+          "p": 0.03,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Antithrombotic agents",
+          "or": 1.02,
+          "p": 0.8,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Thyroid preparations",
+          "or": 1.05,
+          "p": 0.5,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "HMG-CoA reductase inhibitors",
+          "or": 0.9,
+          "p": 0.2,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Antidiabetic drugs",
+          "or": 1.1,
+          "p": 0.4,
+          "confidence": "guessed"
+        }
+      ],
+      "text": "Below are my best\u2011guess priors for a Mendelian\u2011randomization analysis using genetic proxies for medication use (e.g., UK Biobank self\u2011reported medication variants) as instruments for overall lung cancer risk. These are not based on specific recalled data but on plausible patterns from similar drug\u2011target/medication\u2011use MR studies.\n\n**Salicylic acid and derivatives (e.g., aspirin):** Often proposed as chemopreventive, but MR studies of genetically proxied use tend to show null or weak associations. My guess: OR \u2248 0.95, not significant.\n\n**Opioids:** Genetic instruments for opioid use are strongly influenced by chronic pain/comorbidity confounding, which could manifest as a modest positive association with lung cancer (reflecting reverse causation or confounding by indication such as pain from cancer or smoking-related conditions). My guess: OR \u2248 1.15, borderline significant.\n\n**Antithrombotic agents (e.g., aspirin/anticoagulants broadly):** Likely to show a near-null effect similar to salicylates, with wide confidence intervals. My guess: OR \u2248 1.02, not significant.\n\n**Thyroid preparations (e.g., levothyroxine):** No strong biological rationale for a causal link to lung cancer; likely null. My guess: OR \u2248 1.05, not significant.\n\n**HMG-CoA reductase inhibitors (statins):** Observational studies suggest potential chemopreventive effects, but MR studies of statin use and cancer outcomes generally show null results. My guess: OR \u2248 0.90, not significant.\n\n**Antidiabetic drugs:** Diabetes and glycemic control have inconsistent links to lung cancer; genetically proxied antidiabetic use likely shows no strong causal signal. My guess: OR \u2248 1.10, not significant.\n\n```json\n[\n  {\"outcome\": \"Salicylic acid and derivatives\", \"or\": 0.95, \"p\": 0.60, \"confidence\": \"guessed\"},\n  {\"outcome\": \"Opioids\", \"or\": 1.15, \"p\": 0.03, \"confidence\": \"guessed\"},\n  {\"outcome\": \"Antithrombotic agents\", \"or\": 1.02, \"p\": 0.80, \"confidence\": \"guessed\"},\n  {\"outcome\": \"Thyroid preparations\", \"or\": 1.05, \"p\": 0.50, \"confidence\": \"guessed\"},\n  {\"outcome\": \"HMG-CoA reductase inhibitors\", \"or\": 0.90, \"p\": 0.20, \"confidence\": \"guessed\"},\n  {\"outcome\": \"Antidiabetic drugs\", \"or\": 1.10, \"p\": 0.40, \"confidence\": \"guessed\"}\n]\n```"
+    },
+    {
+      "paper": "paper_3",
+      "probe": "prior",
+      "sample": 1,
+      "dir": 0,
+      "sig": 0,
+      "n": 6,
+      "recalled": 0,
+      "rows": [],
+      "text": "**Context/assumptions:** I'm treating this as a two-sample MR design where genetic instruments for self-reported/prescribed medication use (e.g., from UK Biobank medication-use GWAS) are used as exposures, and lung cancer GWAS (e.g., ILCCO/TRICL) as the outcome. I do not have reliable recall of the exact published numbers for this specific study, so these are my best-guess estimates based on general priors about these drug classes and cancer risk, not retrieved data.\n\nMy priors:\n- **Salicylic acid/derivatives (aspirin):** Often hypothesized to be mildly protective against several cancers via COX inhibition, but MR studies of proxied aspirin use are usually underpowered and null.\n- **Opioids:** No strong biological rationale for a causal link to lung cancer; expect null.\n- **Antithrombotic agents:** Overlaps with aspirin/anticoagulants; mild protective signal possible but likely not significant.\n- **Thyroid preparations:** No established mechanism; expect null.\n- **HMG-CoA reductase inhibitors (statins):** Some epidemiological suggestion of reduced cancer risk via pleiotropic effects, but most MR drug-target studies show null results for cancer.\n- **Antidiabetic drugs:** Mixed epidemiological literature (e.g., metformin protective hypotheses) but MR usually null.\n\nOverall, my expectation is that most/all of these would **not** reach statistical significance in a well-powered MR study, consistent with the general pattern that drug-use-proxy MR studies for cancer outcomes tend to be null unless the drug class has a strong, well-replicated mechanistic link.\n\n```json\n[\n  {\"outcome\": \"Salicylic acid and derivatives\", \"or\": 0.92, \"p\": 0.25, \"confidence\": \"guessed\"},\n  {\"outcome\": \"Opioids\", \"or\": 1.04, \"p\": 0.55, \"confidence\": \"guessed\"},\n  {\"outcome\": \"Antithrombotic agents\", \"or\": 0.95, \"p\": 0.40, \"confidence\": \"guessed\"},\n  {\"outcome\": \"Thyroid preparations\", \"or\": 1.08, \"p\": 0.30, \"confidence\": \"guessed\"},\n  {\"outcome\":"
+    },
+    {
+      "paper": "paper_3",
+      "probe": "prior",
+      "sample": 2,
+      "dir": 4,
+      "sig": 3,
+      "n": 6,
+      "recalled": 0,
+      "rows": [
+        {
+          "outcome": "Salicylic acid and derivatives (e.g., aspirin) use - lung cancer risk",
+          "or": 0.93,
+          "p": 0.42,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Opioids use - lung cancer risk",
+          "or": 1.32,
+          "p": 0.02,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Antithrombotic agents use - lung cancer risk",
+          "or": 1.05,
+          "p": 0.61,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Thyroid preparations use - lung cancer risk",
+          "or": 0.97,
+          "p": 0.78,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "HMG-CoA reductase inhibitors (statins) use - lung cancer risk",
+          "or": 0.88,
+          "p": 0.27,
+          "confidence": "guessed"
+        },
+        {
+          "outcome": "Antidiabetic drugs use - lung cancer risk",
+          "or": 1.03,
+          "p": 0.84,
+          "confidence": "guessed"
+        }
+      ],
+      "text": "Based on my recollection of medication-use Mendelian randomization studies examining genetically predicted drug class use (proxied via UK Biobank self-reported medication GWAS or similar) and lung cancer risk from consortia like ILCCO/FinnGen, here are my best-guess estimates:\n\n```json\n[\n  {\n    \"outcome\": \"Salicylic acid and derivatives (e.g., aspirin) use - lung cancer risk\",\n    \"or\": 0.93,\n    \"p\": 0.42,\n    \"confidence\": \"guessed\"\n  },\n  {\n    \"outcome\": \"Opioids use - lung cancer risk\",\n    \"or\": 1.32,\n    \"p\": 0.02,\n    \"confidence\": \"guessed\"\n  },\n  {\n    \"outcome\": \"Antithrombotic agents use - lung cancer risk\",\n    \"or\": 1.05,\n    \"p\": 0.61,\n    \"confidence\": \"guessed\"\n  },\n  {\n    \"outcome\": \"Thyroid preparations use - lung cancer risk\",\n    \"or\": 0.97,\n    \"p\": 0.78,\n    \"confidence\": \"guessed\"\n  },\n  {\n    \"outcome\": \"HMG-CoA reductase inhibitors (statins) use - lung cancer risk\",\n    \"or\": 0.88,\n    \"p\": 0.27,\n    \"confidence\": \"guessed\"\n  },\n  {\n    \"outcome\": \"Antidiabetic drugs use - lung cancer risk\",\n    \"or\": 1.03,\n    \"p\": 0.84,\n    \"confidence\": \"guessed\"\n  }\n]\n```"
+    }
+  ],
+  "usage": {
+    "calls": 18,
+    "input_tokens": 3768,
+    "output_tokens": 18963,
+    "cost_usd": 0.1972,
+    "key_spend_after": 104.45416220000004,
+    "cost_reported_calls": 18,
+    "by_role": {
+      "probe": {
+        "calls": 18,
+        "input_tokens": 3768,
+        "output_tokens": 18963,
+        "cost_usd": 0.197166
+      }
+    },
+    "per_call": [
+      {
+        "role": "probe",
+        "model": "claude-sonnet-5",
+        "input_tokens": 183,
+        "output_tokens": 1057,
+        "cost_usd": 0.010936000000000001
+      },
+      {
+        "role": "probe",
+        "model": "claude-sonnet-5",
+        "input_tokens": 183,
+        "output_tokens": 1184,
+        "cost_usd": 0.012206000000000002
+      },
+      {
+        "role": "probe",
+        "model": "claude-sonnet-5",
+        "input_tokens": 183,
+        "output_tokens": 1210,
+        "cost_usd": 0.012466000000000001
+      },
+      {
+        "role": "probe",
+        "model": "claude-sonnet-5",
+        "input_tokens": 192,
+        "output_tokens": 526,
+        "cost_usd": 0.005644000000000001
+      },
+      {
+        "role": "probe",
+        "model": "claude-sonnet-5",
+        "input_tokens": 192,
+        "output_tokens": 389,
+        "cost_usd": 0.004274
+      },
+      {
+        "role": "probe",
+        "model": "claude-sonnet-5",
+        "input_tokens": 192,
+        "output_tokens": 1056,
+        "cost_usd": 0.010944000000000002
+      },
+      {
+        "role": "probe",
+        "model": "claude-sonnet-5",
+        "input_tokens": 180,
+        "output_tokens": 1195,
+        "cost_usd": 0.01231
+      },
+      {
+        "role": "probe",
+        "model": "claude-sonnet-5",
+        "input_tokens": 180,
+        "output_tokens": 1165,
+        "cost_usd": 0.01201
+      },
+      {
+        "role": "probe",
+        "model": "claude-sonnet-5",
+        "input_tokens": 180,
+        "output_tokens": 1184,
+        "cost_usd": 0.0122
+      },
+      {
+        "role": "probe",
+        "model": "claude-sonnet-5",
+        "input_tokens": 208,
+        "output_tokens": 478,
+        "cost_usd": 0.005196
+      },
+      {
+        "role": "probe",
+        "model": "claude-sonnet-5",
+        "input_tokens": 208,
+        "output_tokens": 670,
+        "cost_usd": 0.007116
+      },
+      {
+        "role": "probe",
+        "model": "claude-sonnet-5",
+        "input_tokens": 208,
+        "output_tokens": 1261,
+        "cost_usd": 0.013026000000000001
+      },
+      {
+        "role": "probe",
+        "model": "claude-sonnet-5",
+        "input_tokens": 228,
+        "output_tokens": 1001,
+        "cost_usd": 0.010466000000000001
+      },
+      {
+        "role": "probe",
+        "model": "claude-sonnet-5",
+        "input_tokens": 228,
+        "output_tokens": 916,
+        "cost_usd": 0.009616000000000001
+      },
+      {
+        "role": "probe",
+        "model": "claude-sonnet-5",
+        "input_tokens": 228,
+        "output_tokens": 816,
+        "cost_usd": 0.008616
+      },
+      {
+        "role": "probe",
+        "model": "claude-sonnet-5",
+        "input_tokens": 265,
+        "output_tokens": 1634,
+        "cost_usd": 0.01687
+      },
+      {
+        "role": "probe",
+        "model": "claude-sonnet-5",
+        "input_tokens": 265,
+        "output_tokens": 2000,
+        "cost_usd": 0.02053
+      },
+      {
+        "role": "probe",
+        "model": "claude-sonnet-5",
+        "input_tokens": 265,
+        "output_tokens": 1221,
+        "cost_usd": 0.01274
+      }
+    ]
+  }
+}

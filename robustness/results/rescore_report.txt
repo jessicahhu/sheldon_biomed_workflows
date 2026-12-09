@@ -1,0 +1,41 @@
+Run-level metrics per condition (mean; bootstrap 95% CI over runs). Papers 1-3 pooled.
+
+| Condition | Runs | Sig. correct / run | All right | SE bug | Mean abs. log-OR error | Coverage | Palindrome mentions (median) |
+|---|---|---|---|---|---|---|---|
+| GLM + Haiku checker | 2 | 1.00 [1.00, 1.00] | 2/2 | 0/2 | 0.083 | 1.00 | 58 |
+| GLM | no workflow | 5 | 0.83 [0.63, 1.00] | 3/5 | 0/5 | 0.030 | 1.00 | 64 |
+| Haiku + GLM checker | 3 | 1.00 [1.00, 1.00] | 2/3 | 0/3 | 0.038 | 1.00 | 114 |
+| Haiku + Haiku checker | 10 | 0.88 [0.77, 0.97] | 2/10 | 1/10 | 0.076 | 0.90 | 0 |
+| Haiku + Sonnet checker | 6 | 0.86 [0.69, 1.00] | 3/6 | 0/6 | 0.040 | 1.00 | 148 |
+| Haiku | expert workflow | 6 | 0.89 [0.78, 1.00] | 4/6 | 0/6 | 0.026 | 0.94 | 124 |
+| Haiku | mined workflow | 2 | 0.67 [0.67, 0.67] | 0/2 | 0/2 | 0.031 | 1.00 | 126 |
+| Haiku | no workflow | 6 | 0.71 [0.60, 0.83] | 1/6 | 3/6 | 0.037 | 0.64 | 0 |
+| Sonnet + Haiku checker | 6 | 0.83 [0.67, 1.00] | 2/6 | 0/6 | 0.059 | 1.00 | 2 |
+| Sonnet + Sonnet checker | 6 | 0.83 [0.67, 1.00] | 2/6 | 0/6 | 0.057 | 1.00 | 34 |
+| Sonnet | no workflow | 6 | 0.86 [0.69, 1.00] | 3/6 | 0/6 | 0.049 | 0.96 | 6 |
+
+Paper 3, choice-aware: significance calls that match our pipeline run with the run's own choices
+              condition                                                   run                                      p3_choice  sig_vs_published/6  sig_vs_same_choice/6
+    Haiku | no workflow                 claude-haiku_baseline_20261126-132410                                   labels/fixed                   4                   6.0
+    Haiku | no workflow                 claude-haiku_baseline_20261126-132416                                   labels/fixed                   4                   6.0
+ Haiku | mined workflow         claude-haiku_mined_p1p2_20261126-144301-22701  labels/random (approx., SNP-count distance 8)                   4                   6.0
+ Haiku | mined workflow         claude-haiku_mined_p1p2_20261126-144301-22702 labels/random (approx., SNP-count distance 21)                   4                   6.0
+Haiku | expert workflow                 claude-haiku_mr_20261126-144637-23259    freq/fixed (approx., SNP-count distance 29)                   4                   5.0
+Haiku | expert workflow                 claude-haiku_mr_20261126-144641-23273  labels/fixed (approx., SNP-count distance 12)                   4                   4.0
+   Sonnet | no workflow        claude-sonnet-5_baseline_20261126-144805-23468                                    freq/random                   3                   6.0
+   Sonnet | no workflow        claude-sonnet-5_baseline_20261126-144924-23733                                  labels/random                   4                   6.0
+      GLM | no workflow                glm-5.3_baseline_20261201-130346-29661                                  labels/random                   4                   6.0
+      GLM | no workflow                glm-5.3_baseline_20261201-140141-39258    freq/random (approx., SNP-count distance 5)                   3                   6.0
+  Haiku + Haiku checker       claude-haiku+claude-haiku_20261126-132407-15308                                   labels/fixed                   4                   6.0
+  Haiku + Haiku checker       claude-haiku+claude-haiku_20261126-132413-15324                                   labels/fixed                   4                   6.0
+ Haiku + Sonnet checker    claude-haiku+claude-sonnet-5_20261126-143832-22119                                    drop/random                   4                   6.0
+ Haiku + Sonnet checker    claude-haiku+claude-sonnet-5_20261126-144436-22947    freq/random (approx., SNP-count distance 5)                   3                   6.0
+ Sonnet + Haiku checker    claude-sonnet-5+claude-haiku_20261126-143801-22057   freq/random (approx., SNP-count distance 11)                   3                   6.0
+ Sonnet + Haiku checker    claude-sonnet-5+claude-haiku_20261126-144229-22617   freq/random (approx., SNP-count distance 11)                   3                   6.0
+Sonnet + Sonnet checker claude-sonnet-5+claude-sonnet-5_20261126-143548-21680    freq/random (approx., SNP-count distance 4)                   3                   6.0
+Sonnet + Sonnet checker claude-sonnet-5+claude-sonnet-5_20261126-144157-22548    freq/random (approx., SNP-count distance 4)                   3                   6.0
+
+Permutation tests (stratified by paper), significance correct per run:
+  Haiku | expert workflow  vs  Haiku | no workflow: diff +0.18, P=0.163
+  Haiku + Haiku checker  vs  Haiku | no workflow: diff +0.17, P=0.065
+  Sonnet | no workflow  vs  Haiku | no workflow: diff +0.15, P=0.168
