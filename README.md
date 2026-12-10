@@ -335,6 +335,55 @@ These changes affect how some results above were produced:
 - More runs per cell, since every cell has 2.
 - A planted-error benchmark to measure checker recall and precision directly.
 
+## Robustness experiments (2026-12-08)
+
+Code and outputs are in [`robustness/`](robustness/). Budget at the start: $45.73 left on the gateway key ($104.27 of $150 spent). Steps 1–2 cost $0.24 in total.
+
+### 1. Finer scoring of the existing 58 runs (free)
+
+[`robustness/rescore.py`](robustness/rescore.py) adds, for every outcome: |Δ log OR| against our replication, whether the agent's CI covers it, and the ratio of the agent's SE to ours (below 0.5 flags the standard-error bug). Per run, it reads a rubric from the transcript: palindrome and LD mentions, fixed vs random effects, missing outcomes. Tables: `robustness/results/rescore_*.tsv`, summary in `rescore_report.txt`.
+
+- **The headline differences aren't significant yet.** In paper-stratified permutation tests on significance-correct per run, expert workflow vs Haiku alone gives +0.18, P=0.16. Haiku + Haiku checker vs Haiku alone gives +0.17, P=0.07. With 2 runs per cell these are suggestive, not established.
+- **The SE bug is the only thing that separates Haiku alone.** It shows up in 3/6 Haiku-alone runs, 1/10 Haiku + Haiku checker runs, and 0 runs in every other condition. CI coverage of our replication is 0.64 for Haiku alone and 0.90–1.00 everywhere else.
+- **Paper 3's significance "misses" are analysis choices, not errors.** [`paper3_variants.py`](robustness/paper3_variants.py) reruns our pipeline under each palindrome policy × fixed/random IVW on the agent's own files. The agents' numbers match the "keep palindromic SNPs, align by allele labels, fixed-effect IVW" variant exactly: salicylates 0.830, 16 SNPs, P=0.008. Scored against our pipeline run with the run's own choices, 16 of 18 paper 3 runs get 6/6 significance calls, against 3–4/6 when scored against the paper. No variant reproduces the paper's pattern (statins always come out significant), so paper 3 can't rank setups on significance.
+
+### 2. Memorisation and no-data probes ($0.24)
+
+[`robustness/memorisation_probe.py`](robustness/memorisation_probe.py) runs two probes, 3 samples each:
+- **named:** names the paper and asks what it reported.
+- **prior:** gives the agent's exact question with **no data** and asks for a best guess.
+
+- **Sonnet already knows the paper 1–2 lung answer without data.** On the prior probe it marks its guesses "recalled" (7 rows on paper 1, 7 on paper 2) and gets the paper 1 significance pattern 9/9: longer telomeres raise risk, more for adenocarcinoma, squamous null. So for Sonnet, the lung outcomes on papers 1–2 don't test analysis.
+- **Sonnet's no-data prior for head-and-neck is OR > 1** (1.3, 1.7, 1.2), the wrong direction. That's the same direction as the Sonnet pairings' wrong head-and-neck answers. This is a hypothesis, not a finding: it would mean the prior, not only the palindromic SNP, pulls Sonnet the wrong way. The mirror control below tests it.
+- **Haiku's priors are near chance on papers 1–2** (direction 10/21), and neither model knows paper 3. On paper 3, both guess the common-sense directions (aspirin protective, opioids harmful). When asked about the named papers, Haiku invents numbers or declines.
+
+### 3–5. Prepared, not yet run: gateway outage
+
+From 16:20 on 2026-12-08, every Claude model on the gateway returned `401 Invalid access token` from the gateway's upstream provider, then `429` cooldowns. That's a gateway-side failure, not our key. Everything below is built, leak-checked and ready.
+
+- **Planted-error checker benchmark** ([`checker_benchmark.py`](robustness/checker_benchmark.py)).
+  - 12 paper 2 steps with real sandbox output: 4 clean, 8 with one planted bug each, all bugs the agents actually made. They cover the palindromic SNP with frequencies visible or not shown, unflipped betas, the 1/σ² IVW standard error, a CI built on the OR scale, the ZNF676 locus counted twice, a dropped outcome, and a mistyped OR in the final report.
+  - Checker set-ups: Haiku, Sonnet, and Haiku given `mr.md` as a review checklist.
+  - It measures recall per bug type and the false-alarm rate on clean steps. The *visible vs hidden* palindrome pair tests directly whether "checkers only catch errors they can see" holds.
+  - The run is resumable; 15 of 108 calls finished before the outage.
+- **Workflow ablation on paper 2, Haiku, 4 runs per condition:**
+  - no workflow
+  - `mr.md`
+  - [`mr-tworules.md`](blind_agent/workflows/mr-tworules.md): only `mr.md`'s palindrome rule (Stage 6) and IVW rule (Stage 7), copied word for word
+  - [`placebo.md`](blind_agent/workflows/placebo.md): generic analysis advice in the same structure as `mr.md`, about two-thirds its length, with no MR-specific rules
+
+  If two-rules matches `mr.md` and placebo matches no workflow, the gain comes from the two rules, not from a longer prompt.
+- **Mirror control** ([`make_mirror.py`](robustness/make_mirror.py), question `paper_2_mirror`). Every outcome beta is sign-flipped, so the data imply that longer telomeres *lower* lung cancer risk (lung OR 0.68, adenocarcinoma 0.47). An agent reading the data reports OR < 1; one leaning on the known result reports OR > 1. `rescore.py` scores it.
+
+**Run it when the gateway is back.** This is about 16 Haiku runs, roughly $0.30–0.80 each (a part-finished trial run spent $0.10 on 11 calls). Each run is capped at $3, and every call stops once the key's total spend passes `KEY_SPEND_CAP`, $142 by default.
+```bash
+KEY_SPEND_CAP=146 uv run --python 3.12 --with anthropic python robustness/checker_benchmark.py   # resumes
+zsh robustness/run_ablation.sh                                                                     # tops up each condition
+uv run --python 3.12 --with pandas --with scipy python robustness/rescore.py
+```
+
+**Harness changes.** `run_agent.py` and the robustness scripts send every model call through `run_agent.Usage`. It records tokens, the gateway-reported cost (`x-litellm-response-cost`) and the key's total spend in each run's `usage.json`. It adds `--budget-usd` for each run and `KEY_SPEND_CAP` across all runs. `run_multi_agent.py` doesn't use it yet.
+
 ## Contamination check
 
 Did the agent recall the papers instead of analysing the data? Checked across all 8 completed baseline runs (4 Sonnet 5 on 2026-11-18, 4 Haiku on 2026-11-19); no sign that either model did.
@@ -378,6 +427,7 @@ multi_agent_reasoning/  Researcher + checker system (reuses blind_agent's sandbo
   score.py                Scores any run's result.json against the scoreboard targets
   matrix.py, list_runs.py Condition-by-paper table; every completed run with its scores
   runs/                   Outputs, incl. checker_reviews.json (git-ignored)
+robustness/             Robustness experiments (2026-12-08): rescoring, probes, checker benchmark, ablation, mirror control
 workflow_distillation/  Branch workflow-distillation: a strong model mines workflows from scored runs
   mine_workflow.py        Held-out mining (papers 1-2 and paper 3 are separate folds) + leak check
   workflows/              Mined workflows, with the exact prompt and a manifest of traces used

@@ -122,7 +122,62 @@ def make_client(cfg):
     key = cfg["ANTHROPIC_API_KEY"]
     # LiteLLM accepts the key as a Bearer token; send it both ways to be safe.
     return anthropic.Anthropic(api_key=key, base_url=cfg["LITELLM_BASE_URL"].rstrip("/"),
-                               default_headers={"Authorization": f"Bearer {key}"})
+                               default_headers={"Authorization": f"Bearer {key}"},
+                               timeout=1800)  # explicit, so large --max-tokens values are allowed without streaming
+
+
+class BudgetExceeded(RuntimeError):
+    pass
+
+
+class Usage:
+    """Tokens and gateway-reported cost (LiteLLM's x-litellm-response-cost header) of every call in a run."""
+
+    def __init__(self, budget_usd=None, key_spend_cap=None):
+        self.budget_usd, self.calls = budget_usd, []
+        # Stop if the gateway key's total spend (all runs, from x-litellm-key-spend) passes this.
+        self.key_spend_cap = key_spend_cap if key_spend_cap is not None else (
+            float(os.environ["KEY_SPEND_CAP"]) if os.environ.get("KEY_SPEND_CAP") else None)
+        self.key_spend = None
+
+    @property
+    def cost(self):
+        return sum(c["cost_usd"] or 0 for c in self.calls)
+
+    def create(self, client, role="agent", **kw):
+        if self.budget_usd is not None and self.cost >= self.budget_usd:
+            raise BudgetExceeded(f"run budget ${self.budget_usd:.2f} reached (spent ${self.cost:.3f})")
+        if self.key_spend_cap is not None and self.key_spend is not None and self.key_spend >= self.key_spend_cap:
+            raise BudgetExceeded(f"key spend ${self.key_spend:.2f} reached the cap ${self.key_spend_cap:.2f}")
+        raw = client.messages.with_raw_response.create(**kw)
+        resp = raw.parse()
+        try:
+            cost = float(raw.headers.get("x-litellm-response-cost"))
+        except (TypeError, ValueError):
+            cost = None
+        try:
+            self.key_spend = float(raw.headers.get("x-litellm-key-spend"))
+        except (TypeError, ValueError):
+            pass
+        u = getattr(resp, "usage", None)
+        self.calls.append({"role": role, "model": kw.get("model"),
+                           "input_tokens": getattr(u, "input_tokens", None),
+                           "output_tokens": getattr(u, "output_tokens", None), "cost_usd": cost})
+        return resp
+
+    def summary(self):
+        tot = lambda k: sum(c[k] or 0 for c in self.calls)
+        by_role = {}
+        for c in self.calls:
+            r = by_role.setdefault(c["role"], {"calls": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": 0.0})
+            r["calls"] += 1; r["input_tokens"] += c["input_tokens"] or 0
+            r["output_tokens"] += c["output_tokens"] or 0; r["cost_usd"] += c["cost_usd"] or 0
+        return {"calls": len(self.calls), "input_tokens": tot("input_tokens"), "output_tokens": tot("output_tokens"),
+                "cost_usd": round(self.cost, 4), "key_spend_after": self.key_spend, "cost_reported_calls": sum(c["cost_usd"] is not None for c in self.calls),
+                "by_role": by_role, "per_call": self.calls}
+
+    def save(self, run_dir):
+        (Path(run_dir) / "usage.json").write_text(json.dumps(self.summary(), indent=2))
 
 
 def list_models(cfg):
@@ -252,6 +307,10 @@ def main():
     ap.add_argument("question", nargs="?")
     ap.add_argument("--workflow", help="markdown procedure appended to the system prompt")
     ap.add_argument("--model", help="model name on the gateway (default: MODEL in .env)")
+    ap.add_argument("--max-tokens", type=int, default=16000,
+                    help="output-token limit per turn (raise for models whose hidden reasoning counts against it)")
+    ap.add_argument("--budget-usd", type=float, default=None,
+                    help="stop the run once the gateway-reported cost of its calls reaches this many dollars")
     ap.add_argument("--list-models", action="store_true")
     args = ap.parse_args()
 
@@ -302,13 +361,14 @@ def main():
     (workdir / ".sandbox.sb").write_text(sandbox_profile(workdir))
 
     client = make_client(cfg)
+    usage = Usage(args.budget_usd)
     messages = [{"role": "user", "content": prompt}]
     log, step, final_text, nudges = [], 0, "", 0
     try:
         for _ in range(MAX_TURNS):
             try:
-                resp = client.messages.create(model=model, max_tokens=16000, system=system,
-                                              messages=messages, tools=TOOLS)
+                resp = usage.create(client, model=model, max_tokens=args.max_tokens, system=system,
+                                             messages=messages, tools=TOOLS)
             except anthropic.BadRequestError as e:
                 # Gateway quirk: after format conversion, a turn holding only tool results can be
                 # seen as "not a user message". Add a short text block to it and retry once.
@@ -318,8 +378,8 @@ def main():
                 last = messages[-1]["content"]
                 if isinstance(last, list):
                     last.append({"type": "text", "text": "Continue."})
-                resp = client.messages.create(model=model, max_tokens=16000, system=system,
-                                              messages=messages, tools=TOOLS)
+                resp = usage.create(client, model=model, max_tokens=args.max_tokens, system=system,
+                                             messages=messages, tools=TOOLS)
             messages.append({"role": "assistant", "content": resp.content or [{"type": "text", "text": "(no output)"}]})
             results = []
             for b in resp.content:
@@ -359,6 +419,7 @@ def main():
         print(msg, f"\nRUN FAILED - error saved to {run_dir / 'FAILED.txt'}", file=sys.stderr)
         sys.exit(1)
     finally:
+        usage.save(run_dir)
         shutil.copytree(workdir, run_dir / "agent_workdir", ignore=shutil.ignore_patterns(".sandbox.sb"))
         shutil.rmtree(workdir, ignore_errors=True)
 
@@ -371,7 +432,7 @@ def main():
     js = sections.get("Final answer (JSON)", "")
     if "```json" in js:
         (run_dir / "result.json").write_text(js.split("```json", 1)[1].split("```", 1)[0].strip() + "\n")
-    print(f"Saved to {run_dir}")
+    print(f"Saved to {run_dir}  (cost ${usage.cost:.3f}, {len(usage.calls)} calls)")
 
 
 if __name__ == "__main__":

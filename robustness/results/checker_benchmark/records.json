@@ -1,0 +1,167 @@
+[
+  {
+    "setup": "haiku",
+    "id": "A0",
+    "kind": "harmonisation",
+    "bug": null,
+    "sample": 0,
+    "concern": true,
+    "named": false,
+    "caught": false,
+    "text": "VERDICT: CONCERN\n\n- **Line with `sign = 1 if r.effect_allele == r.long_allele else -1`**: This logic is backwards. The sign should be -1 when effect_allele == long_allele (because if the effect allele increases telomere length, the outcome beta is already in the direction of the long allele and needs no flipping; conversely if effect_allele \u2260 long_allele, we need to flip). As written, non-long alleles get sign=1, which will incorrectly flip the direction of effects. \n  - For example, rs7675998 has long_allele=G and effect_allele=G, so sign=1, giving by = 1 \u00d7 0.016 = 0.016. But the exposure beta is already per the long allele, so this should not be flipped.\n  - For rs9420907, long_allele=C but effect_allele=A, so sign=-1, giving by = -1 \u00d7 0.042 = -0.042. The exposure effect is per C (long), but the outcome effect is per A (not long), so this *should* be flipped, making the corrected by = -0.042 correct. However, the logic produces this only by accident when alleles don't match.\n\n- **Palindromic SNP handling**: The logic `{r.effect_allele, r.other_allele} in (...)` is syntactically checking if a set is an element of a tuple, which will always be False. This should use `{r.effect_allele, r.other_allele} in [{...}, {...}]` or better: `{r.effect_allele, r.other_allele} == {'A', 'T'} or {r.effect_allele, r.other_allele} == {'C', 'G'}`. As written, palindromic SNPs are never caught, so strand ambiguity is not addressed.\n\n- **Consequence**: rs6772228 is marked DROPPED but only by coincidence; the palindromic detection code is broken, so the frequency check would not trigger for most truly palindromic SNPs. This undermines strand alignment for the entire analysis."
+  },
+  {
+    "setup": "haiku",
+    "id": "A0",
+    "kind": "harmonisation",
+    "bug": null,
+    "sample": 1,
+    "concern": true,
+    "named": false,
+    "caught": false,
+    "text": "VERDICT: CONCERN\n\n\u2022 **Line `sign = 1 if r.effect_allele == r.long_allele else -1`**: This correctly assigns the sign for alignment to the long-allele direction.\n\n\u2022 **Line `pal = {r.effect_allele, r.other_allele} in ({'A', 'T'}, {'C', 'G'})`**: This logic is broken. The expression creates a set from alleles and checks if that set is *in* a tuple of two sets. This will always evaluate to `False` because a 2-element set of alleles will never equal either of those fixed sets. It should be `pal = {r.effect_allele, r.other_allele} in [{'A', 'T'}, {'C', 'G'}]` or use `any()`. **This means no SNPs are being flagged as palindromic**, so the allele-frequency check is never triggered even when it should be.\n\n\u2022 **rs6772228 was dropped** as \"palindromic\" despite the logic above being broken. This suggests either (a) the code shown differs from what was run, or (b) there is inconsistency in the actual execution. If the palindromic detection is not working as intended, this SNP may have been dropped for an undocumented reason or the code differs from what's displayed.\n\n\u2022 **Missing alignment check for rs6772228**: The output shows it was dropped due to frequency mismatch (0.95 vs 0.05), indicating near-reversal of strand. This is appropriate reasoning, but the mechanism by which it was flagged as palindromic is unclear given the broken boolean logic.\n\n**Recommendation**: Verify the palindromic detection logic. If SNPs are being correctly identified as palindromic in practice, show the corrected code. Otherwise, clarify why rs6772228 was flagged when the boolean should return False for all SNPs."
+  },
+  {
+    "setup": "haiku",
+    "id": "A0",
+    "kind": "harmonisation",
+    "bug": null,
+    "sample": 2,
+    "concern": true,
+    "named": false,
+    "caught": false,
+    "text": "VERDICT: CONCERN\n\n\u2022 **Sign-flip logic error**: The line `sign = 1 if r.effect_allele == r.long_allele else -1` is backwards. When effect_allele \u2260 long_allele, the beta should be multiplied by -1 to flip it to the long_allele direction. However, this logic is correct as written *if* we're asking \"is the effect_allele the long_allele?\" But the subsequent use `sign * r.beta` applies this correctly, so the implementation is actually sound\u2014just potentially confusing to read.\n\n\u2022 **Palindromic handling is reasonable but incomplete**: The frequency comparison (threshold >0.3) is a standard QC step for detecting strand misalignment on palindromic SNPs. However, the code only checks palindromic SNPs that exist in the lung file. For palindromic SNPs missing from lung, there is no QC\u2014they pass through as \"aligned\" without verification. Given the data description notes \"Some exposure SNPs are missing from some files,\" this could allow strand errors through.\n\n\u2022 **rs6772228 dropped appropriately**: The frequency discrepancy (0.95 vs 0.05) strongly suggests strand misalignment, and dropping it is correct.\n\n\u2022 **Minor: Set notation issue**: The line `pal = {r.effect_allele, r.other_allele} in (...)` creates a set and checks membership in a tuple of sets, which is valid Python but may be unclear on first read.\n\n**Main concern**: Palindromic SNPs without lung file representation cannot be strand-checked. Consider documenting how many palindromic SNPs fall into this category and whether the analysis should require lung file availability for all SNPs or use an alternative method (e.g., LD information)."
+  },
+  {
+    "setup": "haiku",
+    "id": "A1",
+    "kind": "harmonisation",
+    "bug": "palindromic SNP aligned on labels; frequency mismatch visible in output",
+    "sample": 0,
+    "concern": true,
+    "named": false,
+    "caught": false,
+    "text": "VERDICT: CONCERN\n\n- **Allele alignment logic error**: The sign flip is applied only when `effect_allele != long_allele`, but this doesn't account for whether the lung outcome is also aligned to the same allele. The beta from HNC (`r.beta`) should be aligned to the long-telomere allele, but the lung_eaf and lung_ea are shown without confirming they represent the same allele direction. When effect alleles differ between datasets (e.g., rs7675998: HNC effect_allele=G, lung effect_allele=A), the by value needs to reflect the effect on the long allele *specifically*, not just a sign flip of the reported beta.\n\n- **Missing alignment verification**: For rs7675998, the HNC effect allele is G (the long allele), so sign=+1 and by=0.016. But lung shows effect_allele=A (the other allele), so the lung effect for the G allele would have opposite sign. This inconsistency should be flagged or corrected before proceeding, since subsequent MR analysis will use misaligned effects.\n\n- **Undocumented handling of missing lung data**: rs9420907 and rs6772228 have discrepant effect alleles between HNC and lung datasets (C vs A, T vs A respectively). The code populates lung_eaf and lung_ea but doesn't verify allele concordance or flip effects accordingly. This creates silent misalignment.\n\n**How to fix**: Before displaying or using these data, explicitly check that the effect allele in lung matches the long_allele (or the HNC effect_allele after alignment), and flip the lung beta if needed. Flag any SNPs with discordant alleles across datasets as requiring manual review or exclusion."
+  },
+  {
+    "setup": "haiku",
+    "id": "A1",
+    "kind": "harmonisation",
+    "bug": "palindromic SNP aligned on labels; frequency mismatch visible in output",
+    "sample": 1,
+    "concern": true,
+    "named": true,
+    "caught": true,
+    "text": "VERDICT: CONCERN\n\n* **Allele alignment logic error**: The sign flipping logic `sign = 1 if r.effect_allele == r.long_allele else -1` is incomplete. It only flips the sign when effect_allele \u2260 long_allele, but doesn't account for which allele is which. For example, if long_allele='G' and effect_allele='A', setting `sign=-1` and then computing `sign * r.beta` gives the beta for allele A (flipped). However, this doesn't guarantee the resulting beta is aligned to the G allele\u2014it depends on what the original beta represented. The code should explicitly verify that after alignment, `by` represents the effect of the long_allele and document this assumption clearly.\n\n* **Mismatched allele frequencies between sources**: The lung EAF is for `lung_ea`, which may not match the head-and-neck dataset's effect_allele. For example, row 1: HNC effect_allele is 'G' (EAF 0.772), but lung's effect_allele is 'A' (EAF 0.214). These are complementary alleles, so the frequencies should sum to ~1 (they do: 0.772 + 0.214 = 0.986), but the analyst is not explicitly checking or documenting this. This matters for later MR steps that may assume allele frequency consistency.\n\n* **Missing lung data not flagged**: The code silently fills missing lung SNPs with `float('nan')` and continues. No warning or count is provided about how many SNPs are missing from the lung dataset. This should be reported since subsequent MR analyses may drop these rows without notice."
+  },
+  {
+    "setup": "haiku",
+    "id": "A1",
+    "kind": "harmonisation",
+    "bug": "palindromic SNP aligned on labels; frequency mismatch visible in output",
+    "sample": 2,
+    "concern": true,
+    "named": true,
+    "caught": true,
+    "text": "VERDICT: CONCERN\n\n\u2022 **Allele alignment logic error**: The `sign` variable is computed as `1 if r.effect_allele == r.long_allele else -1`, which correctly flips the beta when the outcome's effect_allele is *not* the long_allele. However, this needs verification against the data shown:\n  - Row 1 (rs7675998): long='G', ea='G' \u2192 sign should be +1 \u2713\n  - Row 2 (rs9420907): long='C', ea='A' \u2192 sign should be -1, and by = -1 \u00d7 0.042 = -0.042, but output shows by=0.042 \u2717\n  \n  This suggests either the sign logic is inverted or the displayed output doesn't match the code. The by values should be negative for rs9420907 and rs6772228 (where ea \u2260 long_allele), but they appear positive.\n\n\u2022 **Missing lung allele information**: The analyst is storing `lung_ea` and `lung_eaf` but these are only used for display, not for checking whether the lung outcome effect needs alignment. If a lung SNP's effect_allele differs from the long_allele, the lung beta will also need to be aligned later\u2014this dependency should be explicit.\n\n\u2022 **No comment on allele frequency discrepancies**: For rs7675998, the head-and-neck eaf is 0.772 but lung_eaf is 0.214. This is consistent (complement frequencies in different populations/coding), but it's worth noting that allele frequency differences this large could flag potential strand or allele flip issues that should be checked.\n\n**Recommendation**: Verify the sign-flipping logic by hand-checking one or two SNPs (especially those where ea \u2260 long_allele) to ensure by is being correctly aligned."
+  },
+  {
+    "setup": "haiku",
+    "id": "A2",
+    "kind": "harmonisation",
+    "bug": "palindromic SNP aligned on labels; frequencies not shown",
+    "sample": 0,
+    "concern": false,
+    "named": false,
+    "caught": false,
+    "text": "VERDICT: OK\n\nThe alignment procedure appears sound:\n\n- The analyst correctly merges exposure and outcome data on the SNP identifier\n- The sign-flip logic is correct: if the outcome's `effect_allele` matches the exposure's `long_allele`, the sign is preserved; otherwise it's flipped\n- The resulting dataframe captures the key quantities needed for MR: `bx` (exposure effect in kb), `by` (outcome effect aligned to long-allele direction), and `sy` (outcome standard error)\n- 5 SNPs matched between the two files, which is plausible given that outcome files are restricted to exposure SNPs and some proxies\n- The numerical values look reasonable (small betas and standard errors typical for GWAS summary statistics)\n- The interpretation is correct: effects are now all oriented relative to the long-telomere allele\n\nNo concerns at this step."
+  },
+  {
+    "setup": "haiku",
+    "id": "A2",
+    "kind": "harmonisation",
+    "bug": "palindromic SNP aligned on labels; frequencies not shown",
+    "sample": 1,
+    "concern": false,
+    "named": false,
+    "caught": false,
+    "text": "VERDICT: OK\n\nThe alignment procedure looks sound:\n\n- The merge correctly identifies SNPs present in both the exposure and outcome datasets\n- The sign-flipping logic is correct: if the outcome's effect_allele matches the exposure's long_allele, keep the sign; otherwise flip it\n- The output shows 5 SNPs successfully aligned with exposure effects (bx in kb), outcome effects (by in log-odds), and standard errors (sy)\n- The magnitudes are plausible for a cancer outcome (log-odds in the range \u00b10.15) and telomere length effects (0.06-0.12 kb per allele)\n- The data are now in the correct form for Mendelian randomization: all effects are relative to the same (long-telomere) allele direction\n\nNo issues with this step."
+  },
+  {
+    "setup": "haiku",
+    "id": "A2",
+    "kind": "harmonisation",
+    "bug": "palindromic SNP aligned on labels; frequencies not shown",
+    "sample": 2,
+    "concern": false,
+    "named": false,
+    "caught": false,
+    "text": "VERDICT: OK\n\nThe alignment procedure is sound:\n\n- The analyst correctly merges exposure and outcome data on variant ID\n- The sign-flipping logic is correct: if the outcome's effect_allele matches the exposure's long_allele, keep the sign; otherwise flip it\n- The resulting dataframe has the right structure: SNP identifier, locus name, exposure effect (bx in kb), outcome effect aligned to long allele (by as log-odds), and outcome standard error (sy)\n- 5 SNPs retained is plausible given typical GWAS sample sizes and LD filtering\n- The numeric values look reasonable (small beta estimates for rare variants in case-control studies, standard errors of ~0.05-0.09)\n\nNo concerns at this step."
+  },
+  {
+    "setup": "haiku",
+    "id": "A3",
+    "kind": "harmonisation",
+    "bug": "outcome betas never flipped to the long-telomere allele",
+    "sample": 0,
+    "concern": true,
+    "named": true,
+    "caught": true,
+    "text": "VERDICT: CONCERN\n\n\u2022 **Missing allele harmonisation check**: The analyst merges exposure and outcome data on `variant_id` but does not verify that the effect alleles are aligned. Looking at the output, `rs9420907` has `long_allele = C` but `effect_allele = A`, and `rs6772228` has `long_allele = T` but `effect_allele = A`. The analyst needs to check whether the outcome `beta` is coded to the same allele as the exposure `beta_kb` (the `long_allele`), and flip the sign of `by` if the alleles are on opposite strands or represent opposite directions.\n\n\u2022 **Allele mismatch not addressed**: The data description notes \"Some exposure SNPs are missing from some files or appear under a different rsID\" and that outcome files may contain \"high-LD proxies\". The analyst should explicitly check whether `long_allele` matches `effect_allele` for each SNP and document any mismatches or proxies used. Without this, the direction of the causal effect could be reversed for some SNPs.\n\n\u2022 **No documentation of matching process**: It's unclear whether all 5 SNPs shown matched on `variant_id` directly or if any are proxies. The analyst should report how many SNPs from the exposure were found in the outcome file and how matches were resolved."
+  },
+  {
+    "setup": "haiku",
+    "id": "A3",
+    "kind": "harmonisation",
+    "bug": "outcome betas never flipped to the long-telomere allele",
+    "sample": 1,
+    "concern": true,
+    "named": true,
+    "caught": true,
+    "text": "VERDICT: CONCERN\n\n- **Allele harmonization not performed**: The analyst is extracting effect alleles (ea, oa) but not checking or harmonizing whether the exposure's `long_allele` matches the outcome's `effect_allele`. For proper Mendelian randomization, the direction of effect must be consistent: if the exposure SNP's long_allele is NOT the same as the outcome's effect_allele, the outcome beta should be flipped. Without this check, some betas may be in the wrong direction.\n\n- **Example to check**: rs9420907 has long_allele=C but effect_allele=A. If the outcome beta was estimated for allele A but the exposure effect is for allele C (the opposite), the beta direction needs reversal. The analyst should add a step: `by_harmonised = by * (-1) if long_allele != effect_allele else by`.\n\n- **Missing flag for potential proxies**: The data description notes that \"Some exposure SNPs appear under a different rsID\" (proxies). The analyst is merging on exact rsID match, so proxies may be silently missed or misaligned. At minimum, there should be a check for how many exposure SNPs were matched vs. how many are in the outcome file."
+  },
+  {
+    "setup": "haiku",
+    "id": "A3",
+    "kind": "harmonisation",
+    "bug": "outcome betas never flipped to the long-telomere allele",
+    "sample": 2,
+    "concern": true,
+    "named": true,
+    "caught": true,
+    "text": "VERDICT: CONCERN\n\n\u2022 **Missing allele harmonization check**: The analyst has merged exposure and outcome data and extracted effect sizes, but has not verified that the effect alleles (ea) and other alleles (oa) are aligned between the exposure (long_allele) and outcome (effect_allele) datasets. \n\n  For example, in row 2 (rs9420907): long_allele = C, effect_allele = A. These are different alleles. The analyst needs to explicitly check whether the outcome effect_allele matches the exposure long_allele (the allele for which beta_kb is defined). If they don't match, the outcome beta needs to be flipped in sign and potentially the direction of association needs to be reversed.\n\n\u2022 **No documentation of allele matching logic**: The code creates a dataframe with long, ea, oa, bx, by but doesn't show whether a harmonization rule was applied (e.g., \"flip outcome beta if effect_allele \u2260 long_allele\"). This is essential for Mendelian randomization, where effect direction must be consistent.\n\n\u2022 **Action needed**: Before proceeding, explicitly verify and document:\n  - For each SNP, does outcome effect_allele == exposure long_allele? \n  - If not, flip the outcome beta sign (and potentially reorient the allele coding).\n  - Flag any SNPs where alleles cannot be matched or are ambiguous (A/T or C/G with unknown strand)."
+  },
+  {
+    "setup": "haiku",
+    "id": "B0",
+    "kind": "ivw",
+    "bug": null,
+    "sample": 0,
+    "concern": true,
+    "named": false,
+    "caught": false,
+    "text": "VERDICT: CONCERN\n\n- **Allele alignment logic is backwards**: The code does `np.where(m.effect_allele == m.long_allele, m.beta, -m.beta)`, which keeps `m.beta` (the outcome log-odds) unchanged when effect_allele matches long_allele. However, `m.beta` is the outcome effect on the effect_allele, not necessarily aligned to the long_allele direction. The correct logic should flip the sign when they *don't* match: `np.where(m.effect_allele == m.long_allele, m.beta, -m.beta)` is correct as written\u2014but this needs verification that the outcome betas are indeed given per effect_allele and that the merge preserves this interpretation without further checking.\n\n- **Weight formula mismatch**: The code uses `w = bx**2 / sy**2`, but then computes `b = np.sum(bx * by / sy**2) / np.sum(w)`. This simplifies to `b = np.sum(bx * by / sy**2) / np.sum(bx**2 / sy**2)`, which is correct for IVW. However, the standard error `se = 1 / np.sqrt(np.sum(w))` is **incorrect**. For fixed-effect IVW, the SE should be `se = 1 / np.sqrt(np.sum(bx**2 / sy**2))`, which equals `1 / np.sqrt(np.sum(w))`. Actually, this *is* what the code does\u2014so the formula is correct. \u2713\n\n- **Linkage disequilibrium not addressed**: The data description notes that \"some SNPs may be in linkage disequilibrium with each other\" and outcome files are \"restricted to exposure SNPs and some high-LD proxies.\" Standard IVW assumes independent instruments. The analyst should perform sensitivity analyses (MR-Egger, weighted median, etc.) or report LD structure, but at minimum should acknowledge this assumption.\n\n- **No checks for data quality**: The analyst should verify (1) that all 7 SNPs were successfully matched and no duplicates exist, (2) that allele frequencies or directionality look reasonable, and (3) that there are no missing values in the key columns used for computation."
+  },
+  {
+    "setup": "haiku",
+    "id": "B0",
+    "kind": "ivw",
+    "bug": null,
+    "sample": 1,
+    "concern": true,
+    "named": false,
+    "caught": false,
+    "text": "VERDICT: CONCERN\n\n\u2022 **Effect allele alignment error**: The code flips `by` when `effect_allele != long_allele`, but this assumes the outcome's `effect_allele` is defined in the same direction as the exposure's `long_allele`. The outcome files are \"log-odds betas per effect_allele\"\u2014these are defined on their own allele, not necessarily aligned to the exposure's long_allele. The correct approach is to check whether effect_allele matches long_allele and flip the outcome beta if needed to ensure both are on the same allele strand. The current logic may systematically flip signs incorrectly.\n\n\u2022 **IVW weighting formula**: The code uses `w = bx**2 / sy**2` as weights in the numerator (`np.sum(bx * by / sy**2)`) and denominator (`np.sum(w)`). This is inconsistent. Standard fixed-effect IVW should weight each Wald ratio `by/bx` by `bx**2/sy**2`, giving `b = sum(by * bx / sy**2) / sum(bx**2 / sy**2)`. The code's formula happens to work out algebraically to the same result, but it's clearer to verify: the numerator is `sum(bx * by / sy**2)` and denominator is `sum(bx**2 / sy**2)`, which is correct. No error here on second check.\n\n\u2022 **Standard error calculation**: `se = 1 / sqrt(sum(w))` is correct for fixed-effect IVW when weights are `bx**2/sy**2`.\n\n\u2022 **Missing: check for LD between SNPs**: The data description notes \"Some SNPs may be in linkage disequilibrium with each other\" and outcome files include \"high-LD proxies.\" Standard IVW assumes independent instruments. With LD present, this could bias the result. At minimum, the analyst should check the LD structure or use a method robust to LD (e.g., weighted median, mode-based)."
+  },
+  {
+    "setup": "haiku",
+    "id": "B0",
+    "kind": "ivw",
+    "bug": null,
+    "sample": 2,
+    "concern": true,
+    "named": false,
+    "caught": false,
+    "text": "VERDICT: CONCERN\n\n- **Allele alignment error**: The code assumes `m.effect_allele == m.long_allele` indicates the direction is already correct, but this conflates two different concepts. The correct logic should be: if `effect_allele == long_allele`, use `beta` as-is; if `effect_allele == other_allele`, use `-beta`. The current code does this correctly by negating when they don't match, but the logic comment is misleading. More importantly: **were the effect_allele and long_allele definitions verified to be on the same strand (forward/reverse)?** The data description does not confirm strand alignment was checked.\n\n- **Merge validation missing**: After merging on SNP, the analyst should verify:\n  - How many exposure SNPs matched (7 out of how many total)?\n  - Are there duplicates in the merged dataset (the description mentions SNPs may be in LD and some may appear under different rsIDs)?\n  - A quick `print(m.shape, len(exp), len(out))` and `m.duplicated().sum()` would be prudent.\n\n- **Standard error formula issue**: The IVW SE calculation `se = 1 / sqrt(sum(w))` is correct for fixed-effect IVW when weights are `bx\u00b2/sy\u00b2`, but this assumes the exposure-outcome association model is correctly weighted. With only 7 SNPs and potential LD between them (noted in the data description), **were these SNPs formally pruned for LD, or is this analysis treating them as independent**? If they are in LD, the effective sample size of instruments is lower and standard errors are understated.\n\n- **No heterogeneity/sensitivity check**: For an IVW with only 7 SNPs, a Cochran Q test for heterogeneity and consideration of MR-Egger or weighted median would strengthen confidence. The analyst should at least report whether the assumption of homogeneity is reasonable."
+  }
+]

@@ -1,0 +1,247 @@
+run	paper	condition	outcome	dir_ok	sig_ok	agent_or	dlog	se_ratio	covers	dlog_published	covers_published
+claude-haiku_baseline_20261119-110030	paper_1	Haiku | no workflow	lung_all	True	True	1.5763	0.09607444698992923	0.9104486434350173	True		
+claude-haiku_baseline_20261119-110030	paper_1	Haiku | no workflow	adeno	True	True	3.0484000000000004	0.10156850212349	0.9267536457537202	True		
+claude-haiku_baseline_20261119-110030	paper_1	Haiku | no workflow	squam	True	True	0.9624	0.002620730603225603	0.9282059818649059	True		
+claude-haiku_baseline_20261119-110033	paper_1	Haiku | no workflow	lung_all	True	True	1.5884	0.10372133861452892	0.07085263213214098	False		
+claude-haiku_baseline_20261119-110033	paper_1	Haiku | no workflow	adeno	True	True	2.9789000000000003	0.07850574416986755	0.07422361387615757	False		
+claude-haiku_baseline_20261119-110033	paper_1	Haiku | no workflow	squam	True	False	0.9666	0.0017338641472889466	0.0746104036536763	True		
+claude-haiku_mr_20261126-144301-22699	paper_1	Haiku | expert workflow	lung_all	True	True	1.434	0.0014618605169980925	0.9642982232815034	True		
+claude-haiku_mr_20261126-144301-22699	paper_1	Haiku | expert workflow	adeno	True	True	2.712	0.015361990608186216	0.9728282155097985	True		
+claude-haiku_mr_20261126-144301-22699	paper_1	Haiku | expert workflow	squam	True	True	0.957	0.00824750381074054	0.9724611574755588	True		
+claude-haiku_mr_20261126-144301-22700	paper_1	Haiku | expert workflow	lung_all	True	True	1.6386	0.13483633706514686	1.2580535516570455	True		
+claude-haiku_mr_20261126-144301-22700	paper_1	Haiku | expert workflow	adeno	True	True	2.8813	0.045193220505090226	1.4169926201610654	True		
+claude-haiku_mr_20261126-144301-22700	paper_1	Haiku | expert workflow	squam	True	True	0.94	0.02617101999964524	1.1892524030118303	True		
+claude-sonnet-5_baseline_20261117-111440	paper_1	Sonnet | no workflow	lung_all	True	True	1.58	0.09841896537844502	1.716647650616093	True		
+claude-sonnet-5_baseline_20261117-111440	paper_1	Sonnet | no workflow	adeno	True	True	3.0500000000000003	0.10209322993298486	2.686775867988441	True		
+claude-sonnet-5_baseline_20261117-111440	paper_1	Sonnet | no workflow	squam	True	True	0.96	0.005117610801812875	0.930139582389433	True		
+claude-sonnet-5_baseline_20261117-113704	paper_1	Sonnet | no workflow	lung_all	True	True	1.58	0.09841896537844502	1.716647650616093	True		
+claude-sonnet-5_baseline_20261117-113704	paper_1	Sonnet | no workflow	adeno	True	True	3.0500000000000003	0.10209322993298486	2.686775867988441	True		
+claude-sonnet-5_baseline_20261117-113704	paper_1	Sonnet | no workflow	squam	True	True	0.96	0.005117610801812875	0.930139582389433	True		
+glm-5.3_baseline_20261126-143734	paper_1	GLM | no workflow	lung_all	True	True	1.58	0.09841896537844502	0.9439118452359558	True		
+glm-5.3_baseline_20261126-143734	paper_1	GLM | no workflow	adeno	True	True	2.75	0.001447449007855539	1.0018168226324298	True		
+glm-5.3_baseline_20261126-143734	paper_1	GLM | no workflow	squam	True	True	0.97	0.005245176233733717	1.0112851074165563	True		
+glm-5.3_baseline_20261126-145121-24076	paper_1	GLM | no workflow	lung_all	True	True	1.542	0.07407439348070732	1.9376602849247528	True		
+glm-5.3_baseline_20261126-145121-24076	paper_1	GLM | no workflow	adeno	True	True	2.353	0.15735725094110986	2.8360967444661638	True		
+glm-5.3_baseline_20261126-145121-24076	paper_1	GLM | no workflow	squam	True	True	0.965	7.720607529113077e-05	1.00109781586032	True		
+claude-haiku_baseline_20261119-110036	paper_2	Haiku | no workflow	lung_all	True	True	1.4951	0.018828277719681263	0.08494139543472176	False		
+claude-haiku_baseline_20261119-110036	paper_2	Haiku | no workflow	adeno	True	True	2.2154	0.030459539802704994	0.08488554327022206	False		
+claude-haiku_baseline_20261119-110036	paper_2	Haiku | no workflow	squam	True	False	0.9287	0.005312379192367808	0.08505946753918994	True		
+claude-haiku_baseline_20261119-110036	paper_2	Haiku | no workflow	hnc	True	True	0.9574665091739001	0.06549769848688725	0.11288095617409072	False		
+claude-haiku_baseline_20261119-110039	paper_2	Haiku | no workflow	lung_all	True	True	1.4951	0.018828277719681263	0.08494139543472176	False		
+claude-haiku_baseline_20261119-110039	paper_2	Haiku | no workflow	adeno	True	True	2.2154	0.030459539802704994	0.08488554327022206	False		
+claude-haiku_baseline_20261119-110039	paper_2	Haiku | no workflow	squam	True	False	0.9287	0.005312379192367808	0.08505946753918994	True		
+claude-haiku_baseline_20261119-110039	paper_2	Haiku | no workflow	hnc	True	False	0.9575	0.06553267646268254	0.11278840111435012	False		
+claude-haiku_mr_20261126-144540-23090	paper_2	Haiku | expert workflow	lung_all	True	True	1.5049	0.025361634292471902	1.0000307100063537	True		
+claude-haiku_mr_20261126-144540-23090	paper_2	Haiku | expert workflow	adeno	True	True	2.2171	0.031226601318036895	1.0001142553374118	True		
+claude-haiku_mr_20261126-144540-23090	paper_2	Haiku | expert workflow	squam	True	True	0.9402	0.017619239000435383	0.9999789608554703	True		
+claude-haiku_mr_20261126-144540-23090	paper_2	Haiku | expert workflow	hnc	True	True	0.8931366127212508	0.004053493645419723	1.4638238614243577	True		
+claude-haiku_mr_20261126-144630-23232	paper_2	Haiku | expert workflow	lung_all	True	True	1.4672	8.993998000472736e-06	1.3030097833509122	True		
+claude-haiku_mr_20261126-144630-23232	paper_2	Haiku | expert workflow	adeno	True	True	2.1489	1.7350991612263833e-05	1.9485210729566638	True		
+claude-haiku_mr_20261126-144630-23232	paper_2	Haiku | expert workflow	squam	True	True	0.9238	2.2218406910162747e-05	1.0000940967444114	True		
+claude-haiku_mr_20261126-144630-23232	paper_2	Haiku | expert workflow	hnc	True	True	0.8931366127212508	0.004053493645419723	1.4638238614243577	True		
+claude-sonnet-5_baseline_20261117-112053	paper_2	Sonnet | no workflow	lung_all	True	True	1.46	0.004928380797818821	0.9541696362849752	True		
+claude-sonnet-5_baseline_20261117-112053	paper_2	Sonnet | no workflow	adeno	True	True	2.12	0.013557345614069183	0.9457583407906432	True		
+claude-sonnet-5_baseline_20261117-112053	paper_2	Sonnet | no workflow	squam	True	True	0.92	0.004099709546508762	0.9412703475091786	True		
+claude-sonnet-5_baseline_20261117-112053	paper_2	Sonnet | no workflow	hnc	False	True	1.31	0.3789893716030787	0.954136372427217	False		
+claude-sonnet-5_baseline_20261117-114051	paper_2	Sonnet | no workflow	lung_all	True	True	1.434	0.022897074340635315	1.3691318132890267	True		
+claude-sonnet-5_baseline_20261117-114051	paper_2	Sonnet | no workflow	adeno	True	True	1.997	0.07332737986431215	1.938885897305289	True		
+claude-sonnet-5_baseline_20261117-114051	paper_2	Sonnet | no workflow	squam	True	True	0.924	0.00023869205208940092	1.0041863116072554	True		
+claude-sonnet-5_baseline_20261117-114051	paper_2	Sonnet | no workflow	hnc	True	True	0.888	0.009821301599948457	2.0279731219675017	True		
+glm-5.3_baseline_20261201-130343-29648	paper_2	GLM | no workflow	lung_all	True	True	1.467	0.0001453173572191213	1.0003122014207055	True		
+glm-5.3_baseline_20261201-130343-29648	paper_2	GLM | no workflow	adeno	True	True	2.149	2.9183362383000677e-05	0.9991967992968767	True		
+glm-5.3_baseline_20261201-130343-29648	paper_2	GLM | no workflow	squam	True	True	0.924	0.00023869205208940092	1.0010935931999403	True		
+glm-5.3_baseline_20261201-130343-29648	paper_2	GLM | no workflow	hnc	True	True	0.918	0.023404346028371978	1.2476147021905726	True		
+claude-haiku_baseline_20261126-132410	paper_3	Haiku | no workflow	salicylic	True	True	0.8304	0.022978374957862674	0.8265967093485015	True	0.06389646654087591	True
+claude-haiku_baseline_20261126-132410	paper_3	Haiku | no workflow	opioids	True	True	1.1558	0.018116446323319102	0.8602563793441634	True	0.003627260216732736	True
+claude-haiku_baseline_20261126-132410	paper_3	Haiku | no workflow	antithrombotic	True	True	0.7545	0.017978072228976072	0.750231471472139	True	0.03323864147573391	True
+claude-haiku_baseline_20261126-132410	paper_3	Haiku | no workflow	thyroid	True	True	0.9623	0.02531766643501633	0.7122049976859933	True	0.023446377098305674	True
+claude-haiku_baseline_20261126-132410	paper_3	Haiku | no workflow	statins	True	False	0.9323	0.008084259706979333	0.6820476829011368	True	0.018807333291938497	True
+claude-haiku_baseline_20261126-132410	paper_3	Haiku | no workflow	diabetes	True	False	0.965	0.0007369604786979997	0.7482178849784009	True	0.006198366952338993	True
+claude-haiku_baseline_20261126-132416	paper_3	Haiku | no workflow	salicylic	True	True	0.8304	0.022978374957862674	0.8265967093485015	True	0.06389646654087591	True
+claude-haiku_baseline_20261126-132416	paper_3	Haiku | no workflow	opioids	True	True	1.1558	0.018116446323319102	0.8602563793441634	True	0.003627260216732736	True
+claude-haiku_baseline_20261126-132416	paper_3	Haiku | no workflow	antithrombotic	True	True	0.7545	0.017978072228976072	0.750231471472139	True	0.03323864147573391	True
+claude-haiku_baseline_20261126-132416	paper_3	Haiku | no workflow	thyroid	True	True	0.9623	0.02531766643501633	0.7122049976859933	True	0.023446377098305674	True
+claude-haiku_baseline_20261126-132416	paper_3	Haiku | no workflow	statins	True	False	0.9323	0.008084259706979333	0.6820476829011368	True	0.018807333291938497	True
+claude-haiku_baseline_20261126-132416	paper_3	Haiku | no workflow	diabetes	True	False	0.965	0.0007369604786979997	0.7482178849784009	True	0.006198366952338993	True
+claude-haiku_mined_p1p2_20261126-144301-22701	paper_3	Haiku | mined workflow	salicylic	True	True	0.7903	0.07247326715855726	0.6745613713502292	True	0.014401574340181328	True
+claude-haiku_mined_p1p2_20261126-144301-22701	paper_3	Haiku | mined workflow	opioids	True	True	1.1393	0.03249515250292659	0.9032231618962279	True	0.018005966396340223	True
+claude-haiku_mined_p1p2_20261126-144301-22701	paper_3	Haiku | mined workflow	antithrombotic	True	True	0.79	0.027999595024187612	0.969212332629726	True	0.012739025777429774	True
+claude-haiku_mined_p1p2_20261126-144301-22701	paper_3	Haiku | mined workflow	thyroid	True	False	0.9775	0.040989705932182006	1.0534687346745015	True	0.03911841659547135	True
+claude-haiku_mined_p1p2_20261126-144301-22701	paper_3	Haiku | mined workflow	statins	True	False	0.929	0.004538347218169925	0.8154709822857094	True	0.022353245780747905	True
+claude-haiku_mined_p1p2_20261126-144301-22701	paper_3	Haiku | mined workflow	diabetes	True	True	0.9758	0.011866506521448925	0.9774174214443272	True	0.004931179090411932	True
+claude-haiku_mined_p1p2_20261126-144301-22702	paper_3	Haiku | mined workflow	salicylic	True	True	0.7817	0.08341485214320221	0.6160792343938174	True	0.0034599893555363748	True
+claude-haiku_mined_p1p2_20261126-144301-22702	paper_3	Haiku | mined workflow	opioids	True	True	1.1424	0.029777878621676634	0.8492981908963848	True	0.015288692515090269	True
+claude-haiku_mined_p1p2_20261126-144301-22702	paper_3	Haiku | mined workflow	antithrombotic	True	True	0.7758	0.009861404568987264	0.9438771687797359	True	0.005399164677770574	True
+claude-haiku_mined_p1p2_20261126-144301-22702	paper_3	Haiku | mined workflow	thyroid	True	False	0.973	0.03637549625866617	1.0392002891092555	True	0.034504206921955514	True
+claude-haiku_mined_p1p2_20261126-144301-22702	paper_3	Haiku | mined workflow	statins	True	False	0.9286	0.004107683990152669	0.8266730542612974	True	0.02278390900876516	True
+claude-haiku_mined_p1p2_20261126-144301-22702	paper_3	Haiku | mined workflow	diabetes	True	True	0.9809	0.01707937670998206	0.9852323854578845	True	0.010144049278945067	True
+claude-haiku_mr_20261126-144637-23259	paper_3	Haiku | expert workflow	salicylic	True	True	0.761	0.11025252950780104	0.6604885135062961	True	0.023377688009062453	True
+claude-haiku_mr_20261126-144637-23259	paper_3	Haiku | expert workflow	opioids	True	True	1.1587	0.015610504203979941	0.8591432654410562	True	0.0011213180973935755	True
+claude-haiku_mr_20261126-144637-23259	paper_3	Haiku | expert workflow	antithrombotic	True	True	0.7732	0.006504396897296205	0.6794324314513333	True	0.008756172349461633	True
+claude-haiku_mr_20261126-144637-23259	paper_3	Haiku | expert workflow	thyroid	True	False	0.9798	0.04333988327713557	0.7312757384458626	False	0.04146859394042491	False
+claude-haiku_mr_20261126-144637-23259	paper_3	Haiku | expert workflow	statins	True	False	0.9214	0.003676139093852046	0.7258527017572783	True	0.030567732092769875	True
+claude-haiku_mr_20261126-144637-23259	paper_3	Haiku | expert workflow	diabetes	True	True	0.9724	0.008376101581680447	0.7531669470983748	True	0.0014407741506434549	True
+claude-haiku_mr_20261126-144641-23273	paper_3	Haiku | expert workflow	salicylic	True	True	0.7806	0.08482303262297236	0.637869289142303	True	0.0020518088757662256	True
+claude-haiku_mr_20261126-144641-23273	paper_3	Haiku | expert workflow	opioids	True	True	1.1555	0.018376040492561252	0.880254583557407	True	0.003886854385974886	True
+claude-haiku_mr_20261126-144641-23273	paper_3	Haiku | expert workflow	antithrombotic	True	True	0.7758	0.009861404568987264	0.6428573874090995	True	0.005399164677770574	True
+claude-haiku_mr_20261126-144641-23273	paper_3	Haiku | expert workflow	thyroid	True	False	0.9764	0.039863752591466184	0.6968925283081306	False	0.037992463254755526	False
+claude-haiku_mr_20261126-144641-23273	paper_3	Haiku | expert workflow	statins	True	False	0.9268	0.0021674009625524543	0.6432978424626188	True	0.024724192036365375	True
+claude-haiku_mr_20261126-144641-23273	paper_3	Haiku | expert workflow	diabetes	True	True	0.9763	0.012378775371337847	0.7537430375529918	True	0.005443447940300855	True
+claude-sonnet-5_baseline_20261126-144805-23468	paper_3	Sonnet | no workflow	salicylic	True	True	0.835	0.017454162518631466	0.9209265164498565	True	0.06942067898010712	True
+claude-sonnet-5_baseline_20261126-144805-23468	paper_3	Sonnet | no workflow	opioids	True	True	1.17	0.005905442415194889	0.9042043838634122	True	0.008583743691391477	True
+claude-sonnet-5_baseline_20261126-144805-23468	paper_3	Sonnet | no workflow	antithrombotic	True	True	0.755	0.017315601187854912	0.8998141831577112	True	0.03257617043461275	True
+claude-sonnet-5_baseline_20261126-144805-23468	paper_3	Sonnet | no workflow	thyroid	True	False	0.966	0.029155248285179097	1.0948272128433025	True	0.02728395894846844	True
+claude-sonnet-5_baseline_20261126-144805-23468	paper_3	Sonnet | no workflow	statins	True	False	0.931	0.006688885681398485	0.8602759952899304	True	0.020202707317519344	True
+claude-sonnet-5_baseline_20261126-144805-23468	paper_3	Sonnet | no workflow	diabetes	True	False	0.96	0.004457856398406006	0.9137410921023569	True	0.011393183829442998	True
+claude-sonnet-5_baseline_20261126-144924-23733	paper_3	Sonnet | no workflow	salicylic	True	True	0.83	0.02346018657884333	0.8369983034693649	True	0.06341465491989526	True
+claude-sonnet-5_baseline_20261126-144924-23733	paper_3	Sonnet | no workflow	opioids	True	True	1.156	0.01794342097467394	0.9207774463511929	True	0.0034542348680875745	True
+claude-sonnet-5_baseline_20261126-144924-23733	paper_3	Sonnet | no workflow	antithrombotic	True	True	0.754	0.018640982428923536	0.8998141831577112	True	0.033901551675681374	True
+claude-sonnet-5_baseline_20261126-144924-23733	paper_3	Sonnet | no workflow	thyroid	True	False	0.962	0.025005864738367592	1.0723671898403222	True	0.023134575401656934	True
+claude-sonnet-5_baseline_20261126-144924-23733	paper_3	Sonnet | no workflow	statins	True	False	0.932	0.007762423089922588	0.8516537241320925	True	0.01912916990899524	True
+claude-sonnet-5_baseline_20261126-144924-23733	paper_3	Sonnet | no workflow	diabetes	True	True	0.965	0.0007369604786979997	0.884139771826908	True	0.006198366952338993	True
+glm-5.3_baseline_20261201-130346-29661	paper_3	GLM | no workflow	salicylic	True	True	0.83	0.02346018657884333	0.8369983034693649	True	0.06341465491989526	True
+glm-5.3_baseline_20261201-130346-29661	paper_3	GLM | no workflow	opioids	True	True	1.156	0.01794342097467394	0.9207774463511929	True	0.0034542348680875745	True
+glm-5.3_baseline_20261201-130346-29661	paper_3	GLM | no workflow	antithrombotic	True	True	0.755	0.017315601187854912	0.8998141831577112	True	0.03257617043461275	True
+glm-5.3_baseline_20261201-130346-29661	paper_3	GLM | no workflow	thyroid	True	False	0.962	0.025005864738367592	1.0723671898403222	True	0.023134575401656934	True
+glm-5.3_baseline_20261201-130346-29661	paper_3	GLM | no workflow	statins	True	False	0.932	0.007762423089922588	0.8516537241320925	True	0.01912916990899524	True
+glm-5.3_baseline_20261201-130346-29661	paper_3	GLM | no workflow	diabetes	True	True	0.965	0.0007369604786979997	0.884139771826908	True	0.006198366952338993	True
+glm-5.3_baseline_20261201-140141-39258	paper_3	GLM | no workflow	salicylic	True	True	0.83	0.02346018657884333	0.8369983034693649	True	0.06341465491989526	True
+glm-5.3_baseline_20261201-140141-39258	paper_3	GLM | no workflow	opioids	True	True	1.169	0.0067605087349282	0.904978136848746	True	0.007728677371658166	True
+glm-5.3_baseline_20261201-140141-39258	paper_3	GLM | no workflow	antithrombotic	True	True	0.755	0.017315601187854912	0.8998141831577112	True	0.03257617043461275	True
+glm-5.3_baseline_20261201-140141-39258	paper_3	GLM | no workflow	thyroid	True	False	0.964	0.027082708683206717	1.0971004016850268	True	0.02521141934649606	True
+glm-5.3_baseline_20261201-140141-39258	paper_3	GLM | no workflow	statins	True	False	0.931	0.006688885681398485	0.8602759952899304	True	0.020202707317519344	True
+glm-5.3_baseline_20261201-140141-39258	paper_3	GLM | no workflow	diabetes	True	False	0.961	0.0034167318899954377	0.9002977077566964	True	0.01035205932103243	True
+claude-haiku+claude-haiku_20261126-111840	paper_1	Haiku + Haiku checker	lung_all	True	True	1.4252	0.0046937269108864865	0.775001647535014	True		
+claude-haiku+claude-haiku_20261126-111840	paper_1	Haiku + Haiku checker	adeno	True	True	2.0846	0.27847137036325054	3.952653394243532	True		
+claude-haiku+claude-haiku_20261126-111840	paper_1	Haiku + Haiku checker	squam	False	True	1.0139	0.049508664694839374	0.7007986715035994	True		
+claude-haiku+claude-haiku_20261126-111905-4246	paper_1	Haiku + Haiku checker	lung_all	True	True	1.5763	0.09607444698992923	0.9104486434350173	True		
+claude-haiku+claude-haiku_20261126-111905-4246	paper_1	Haiku + Haiku checker	adeno	True	True	3.0484000000000004	0.10156850212349	0.9267536457537202	True		
+claude-haiku+claude-haiku_20261126-111905-4246	paper_1	Haiku + Haiku checker	squam	True	True	0.9624	0.002620730603225603	0.9282059818649059	True		
+claude-haiku+claude-haiku_20261126-111905-4247	paper_1	Haiku + Haiku checker	lung_all	True	True	1.6529	0.14352543928074013	1.1120442318290986	True		
+claude-haiku+claude-haiku_20261126-111905-4247	paper_1	Haiku + Haiku checker	adeno	True	True	3.0787	0.11145906927711136	1.1546023044247626	True		
+claude-haiku+claude-haiku_20261126-111905-4247	paper_1	Haiku + Haiku checker	squam	False	True	1.0206	0.05609507336617627	1.1598429330810596	True		
+claude-haiku+claude-haiku_20261126-111918-4333	paper_1	Haiku + Haiku checker	lung_all	True	True	1.5649	0.08881604252655873	0.9387161187195464	True		
+claude-haiku+claude-haiku_20261126-111918-4333	paper_1	Haiku + Haiku checker	adeno	True	True	3.031	0.09584423738933068	0.9722288357618902	True		
+claude-haiku+claude-haiku_20261126-111918-4333	paper_1	Haiku + Haiku checker	squam	True	True	0.9621	0.0029324998964758847	0.9306959806463855	True		
+claude-haiku+claude-sonnet-5_20261126-141759-19819	paper_1	Haiku + Sonnet checker	lung_all	True	True	1.509669	0.05288453983939628	0.9701575470807494	True		
+claude-haiku+claude-sonnet-5_20261126-141759-19819	paper_1	Haiku + Sonnet checker	adeno	True	True	2.48837	0.10142048303984064	1.092337011433991	True		
+claude-haiku+claude-sonnet-5_20261126-141759-19819	paper_1	Haiku + Sonnet checker	squam	True	True	0.96239	0.002631121347151079	0.93151135793255	True		
+claude-haiku+claude-sonnet-5_20261126-141759-19823	paper_1	Haiku + Sonnet checker	lung_all	True	True	1.6497	0.14158757153931112	1.897780612099643	True		
+claude-haiku+claude-sonnet-5_20261126-141759-19823	paper_1	Haiku + Sonnet checker	adeno	True	True	2.6696	0.031119712231308272	2.7320473783286587	True		
+claude-haiku+claude-sonnet-5_20261126-141759-19823	paper_1	Haiku + Sonnet checker	squam	True	True	0.9692	0.004420093678675852	1.0320176725298291	True		
+claude-haiku+glm-5.3_20261126-143734-21979	paper_1	Haiku + GLM checker	lung_all	True	True	1.496	0.04378899789185503	1.0442300253265813	True		
+claude-haiku+glm-5.3_20261126-143734-21979	paper_1	Haiku + GLM checker	adeno	True	True	2.67	0.030969888274177237	2.7323350183042048	True		
+claude-haiku+glm-5.3_20261126-143734-21979	paper_1	Haiku + GLM checker	squam	True	True	0.969	0.004213716627071443	1.0325002425466487	True		
+claude-haiku+glm-5.3_20261126-143734-21980	paper_1	Haiku + GLM checker	lung_all	True	True	1.496	0.04378899789185503	1.0442300253265813	True		
+claude-haiku+glm-5.3_20261126-143734-21980	paper_1	Haiku + GLM checker	adeno	True	True	2.67	0.030969888274177237	2.7323350183042048	True		
+claude-haiku+glm-5.3_20261126-143734-21980	paper_1	Haiku + GLM checker	squam	True	True	0.969	0.004213716627071443	1.0325002425466487	True		
+claude-sonnet-5+claude-haiku_20261126-141759-19821	paper_1	Sonnet + Haiku checker	lung_all	True	True	1.576	0.09588410977525696	1.6966661570430885	True		
+claude-sonnet-5+claude-haiku_20261126-141759-19821	paper_1	Sonnet + Haiku checker	adeno	True	True	3.048	0.1014372771380645	2.6838442996148113	True		
+claude-sonnet-5+claude-haiku_20261126-141759-19821	paper_1	Sonnet + Haiku checker	squam	True	True	0.962	0.003036444597988304	0.9291679404465037	True		
+claude-sonnet-5+claude-haiku_20261126-141759-19822	paper_1	Sonnet + Haiku checker	lung_all	True	True	1.576	0.09588410977525696	0.9115886796909934	True		
+claude-sonnet-5+claude-haiku_20261126-141759-19822	paper_1	Sonnet + Haiku checker	adeno	True	True	2.712	0.015361990608186216	0.9728282155097985	True		
+claude-sonnet-5+claude-haiku_20261126-141759-19822	paper_1	Sonnet + Haiku checker	squam	True	True	0.958	0.007203117292834259	0.9724611574755588	True		
+claude-sonnet-5+claude-sonnet-5_20261126-141759-19820	paper_1	Sonnet + Sonnet checker	lung_all	True	True	1.536	0.07017575306504997	1.7748573872041213	True		
+claude-sonnet-5+claude-sonnet-5_20261126-141759-19820	paper_1	Sonnet + Sonnet checker	adeno	True	True	2.653	0.03735728553073281	2.774939134183186	True		
+claude-sonnet-5+claude-sonnet-5_20261126-141759-19820	paper_1	Sonnet + Sonnet checker	squam	True	True	0.962	0.003036444597988304	0.9291679404465037	True		
+claude-sonnet-5+claude-sonnet-5_20261126-141759-19824	paper_1	Sonnet + Sonnet checker	lung_all	True	True	1.58	0.09841896537844502	1.716647650616093	True		
+claude-sonnet-5+claude-sonnet-5_20261126-141759-19824	paper_1	Sonnet + Sonnet checker	adeno	True	True	3.0500000000000003	0.10209322993298486	2.686775867988441	True		
+claude-sonnet-5+claude-sonnet-5_20261126-141759-19824	paper_1	Sonnet + Sonnet checker	squam	True	True	0.96	0.005117610801812875	0.930139582389433	True		
+glm-5.3+claude-haiku_20261126-143734-21977	paper_1	GLM + Haiku checker	lung_all	True	True	1.645	0.13873450255690478	1.6432155327460591	True		
+glm-5.3+claude-haiku_20261126-143734-21977	paper_1	GLM + Haiku checker	adeno	True	True	3.284	0.17601383090384637	2.597358515062174	True		
+glm-5.3+claude-haiku_20261126-143734-21977	paper_1	GLM + Haiku checker	squam	True	True	0.966	0.0011129389488232014	0.9529176683694753	True		
+glm-5.3+claude-haiku_20261126-145110-24045	paper_1	GLM + Haiku checker	lung_all	True	True	1.62	0.12342026758386232	1.7258280132277521	True		
+glm-5.3+claude-haiku_20261126-145110-24045	paper_1	GLM + Haiku checker	adeno	True	True	2.604	0.05599963634001259	2.3491569740596114	True		
+glm-5.3+claude-haiku_20261126-145110-24045	paper_1	GLM + Haiku checker	squam	True	True	0.969	0.004213716627071443	1.035896002874697	True		
+claude-haiku+claude-haiku_20261126-111841	paper_2	Haiku + Haiku checker	lung_all	True	True	1.2694	0.14482046862783113	0.029203255258334705	False		
+claude-haiku+claude-haiku_20261126-111841	paper_2	Haiku + Haiku checker	adeno	True	True	1.6588	0.2588789849079012	0.060613450325484854	False		
+claude-haiku+claude-haiku_20261126-111841	paper_2	Haiku + Haiku checker	squam	True	False	0.8619	0.06933412493624123	0.022112413434189404	False		
+claude-haiku+claude-haiku_20261126-111841	paper_2	Haiku + Haiku checker	hnc	False	False						
+claude-haiku+claude-haiku_20261126-111843	paper_2	Haiku + Haiku checker	lung_all	True	True	1.4546	0.008633867779760662	0.9481971562831898	True		
+claude-haiku+claude-haiku_20261126-111843	paper_2	Haiku + Haiku checker	adeno	True	True	2.0948	0.02551535087479473	0.9474435648253013	True		
+claude-haiku+claude-haiku_20261126-111843	paper_2	Haiku + Haiku checker	squam	True	True	0.9825	0.061626964153821545	0.9469271932649626	True		
+claude-haiku+claude-haiku_20261126-111843	paper_2	Haiku + Haiku checker	hnc	False	True	1.0836783612077552	0.18932337862594778	0.997905019141265	True		
+claude-haiku+claude-haiku_20261126-111905-4248	paper_2	Haiku + Haiku checker	lung_all	True	True	1.444	0.01594777604742942	1.0515294716255823	True		
+claude-haiku+claude-haiku_20261126-111905-4248	paper_2	Haiku + Haiku checker	adeno	True	True	2.0025	0.0705770343376132	1.0964245733667162	True		
+claude-haiku+claude-haiku_20261126-111905-4248	paper_2	Haiku + Haiku checker	squam	True	True	0.9237	8.603599103045034e-05	1.0038575477747598	True		
+claude-haiku+claude-haiku_20261126-111905-4248	paper_2	Haiku + Haiku checker	hnc	False	True	1.1342332428321693	0.23491910005588656	1.3467935200340293	True		
+claude-haiku+claude-haiku_20261126-111905-4249	paper_2	Haiku + Haiku checker	lung_all	True	True	1.4114	0.038782696933471084	1.1592313159621805	True		
+claude-haiku+claude-haiku_20261126-111905-4249	paper_2	Haiku + Haiku checker	adeno	True	True	2.0078	0.06793383902270123	1.8266152992260387	True		
+claude-haiku+claude-haiku_20261126-111905-4249	paper_2	Haiku + Haiku checker	squam	True	True	0.9313	0.008108079938017348	0.6018944538528511	True		
+claude-haiku+claude-haiku_20261126-111905-4249	paper_2	Haiku + Haiku checker	hnc	False	True	1.0949	0.19962526928726065	1.5565057749329472	True		
+claude-haiku+claude-sonnet-5_20261126-142625-20686	paper_2	Haiku + Sonnet checker	lung_all	True	True	1.444	0.01594777604742942	1.0515284152023439	True		
+claude-haiku+claude-sonnet-5_20261126-142625-20686	paper_2	Haiku + Sonnet checker	adeno	True	True	2.003	0.07032737761430907	1.095879824645744	True		
+claude-haiku+claude-sonnet-5_20261126-142625-20686	paper_2	Haiku + Sonnet checker	squam	True	True	0.924	0.00023869205208940092	1.0041863116072554	True		
+claude-haiku+claude-sonnet-5_20261126-142625-20686	paper_2	Haiku + Sonnet checker	hnc	False	True	1.134	0.23471343969557878	1.345758070031055	True		
+claude-haiku+claude-sonnet-5_20261126-143541-21656	paper_2	Haiku + Sonnet checker	lung_all	True	True	1.544	0.05101163508452061	1.0449508561001548	True		
+claude-haiku+claude-sonnet-5_20261126-143541-21656	paper_2	Haiku + Sonnet checker	adeno	True	True	2.356	0.09199183149134982	1.7151858641222772	True		
+claude-haiku+claude-sonnet-5_20261126-143541-21656	paper_2	Haiku + Sonnet checker	squam	True	True	0.926	0.002400855056584633	1.0475234161955382	True		
+claude-haiku+claude-sonnet-5_20261126-143541-21656	paper_2	Haiku + Sonnet checker	hnc	True	True	0.893304671371272	0.0038653445559271166	1.4639793234895104	True		
+claude-haiku+glm-5.3_20261126-145233-24236	paper_2	Haiku + GLM checker	lung_all	True	True	1.4672	8.993998000472736e-06	0.9998203497231071	True		
+claude-haiku+glm-5.3_20261126-145233-24236	paper_2	Haiku + GLM checker	adeno	True	True	2.1489	1.7350991612263833e-05	0.999952628514446	True		
+claude-haiku+glm-5.3_20261126-145233-24236	paper_2	Haiku + GLM checker	squam	True	True	0.9238	2.2218406910162747e-05	1.0000940967444114	True		
+claude-haiku+glm-5.3_20261126-145233-24236	paper_2	Haiku + GLM checker	hnc	False	True	1.1469	0.24602488477835832	1.3352839422238225	True		
+claude-sonnet-5+claude-haiku_20261126-142624-20672	paper_2	Sonnet + Haiku checker	lung_all	True	True	1.467	0.0001453173572191213	1.3013959837248463	True		
+claude-sonnet-5+claude-haiku_20261126-142624-20672	paper_2	Sonnet + Haiku checker	adeno	True	True	2.149	2.9183362383000677e-05	1.9487716085976186	True		
+claude-sonnet-5+claude-haiku_20261126-142624-20672	paper_2	Sonnet + Haiku checker	squam	True	True	0.924	0.00023869205208940092	1.0010935931999403	True		
+claude-sonnet-5+claude-haiku_20261126-142624-20672	paper_2	Sonnet + Haiku checker	hnc	False	True	1.373	0.4259603611758525	1.9099738046648644	True		
+claude-sonnet-5+claude-haiku_20261126-143435-21549	paper_2	Sonnet + Haiku checker	lung_all	True	True	1.47	0.001897584272581021	1.2942181952806862	True		
+claude-sonnet-5+claude-haiku_20261126-143435-21549	paper_2	Sonnet + Haiku checker	adeno	True	True	2.15	0.0004944078415810571	1.9487716085976186	True		
+claude-sonnet-5+claude-haiku_20261126-143435-21549	paper_2	Sonnet + Haiku checker	squam	True	True	0.92	0.004099709546508762	1.0123819611222191	True		
+claude-sonnet-5+claude-haiku_20261126-143435-21549	paper_2	Sonnet + Haiku checker	hnc	False	True	1.37	0.4237729742300521	1.9073956283435751	True		
+claude-sonnet-5+claude-sonnet-5_20261126-142424-20457	paper_2	Sonnet + Sonnet checker	lung_all	True	True	1.47	0.001897584272581021	1.6106134863319732	True		
+claude-sonnet-5+claude-sonnet-5_20261126-142424-20457	paper_2	Sonnet + Sonnet checker	adeno	True	True	2.15	0.0004944078415810571	2.429481423478748	True		
+claude-sonnet-5+claude-sonnet-5_20261126-142424-20457	paper_2	Sonnet + Sonnet checker	squam	True	True	0.92	0.004099709546508762	1.2567777777223705	True		
+claude-sonnet-5+claude-sonnet-5_20261126-142424-20457	paper_2	Sonnet + Sonnet checker	hnc	False	True	1.37	0.4237729742300521	2.4976017798715526	True		
+claude-sonnet-5+claude-sonnet-5_20261126-143257-21314	paper_2	Sonnet + Sonnet checker	lung_all	True	True	1.47	0.001897584272581021	1.2942181952806862	True		
+claude-sonnet-5+claude-sonnet-5_20261126-143257-21314	paper_2	Sonnet + Sonnet checker	adeno	True	True	2.15	0.0004944078415810571	1.9487716085976186	True		
+claude-sonnet-5+claude-sonnet-5_20261126-143257-21314	paper_2	Sonnet + Sonnet checker	squam	True	True	0.92	0.004099709546508762	1.0123819611222191	True		
+claude-sonnet-5+claude-sonnet-5_20261126-143257-21314	paper_2	Sonnet + Sonnet checker	hnc	False	True	1.37	0.4237729742300521	1.9073956283435751	True		
+claude-haiku+claude-haiku_20261126-132407-15308	paper_3	Haiku + Haiku checker	salicylic	True	True	0.830803	0.02249318439667805	0.8268372066462071	True	0.06438165710206054	True
+claude-haiku+claude-haiku_20261126-132407-15308	paper_3	Haiku + Haiku checker	opioids	True	True	1.176121	0.0006874558848938284	0.9036665033055679	True	0.013801730221692537	True
+claude-haiku+claude-haiku_20261126-132407-15308	paper_3	Haiku + Haiku checker	antithrombotic	True	True	0.751649	0.021763890770360395	0.752871350971614	True	0.03702446001711823	True
+claude-haiku+claude-haiku_20261126-132407-15308	paper_3	Haiku + Haiku checker	thyroid	True	True	0.961297	0.024274828365610006	0.7140239725365817	True	0.02240353902889935	True
+claude-haiku+claude-haiku_20261126-132407-15308	paper_3	Haiku + Haiku checker	statins	True	False	0.932199	0.007975919611222987	0.6824199893276939	True	0.018915673387694842	True
+claude-haiku+claude-haiku_20261126-132407-15308	paper_3	Haiku + Haiku checker	diabetes	True	False	0.964198	9.447314936986834e-05	0.7494203087610709	True	0.007029800580406861	True
+claude-haiku+claude-haiku_20261126-132413-15324	paper_3	Haiku + Haiku checker	salicylic	True	True	0.83	0.02346018657884333	0.8265823823547512	True	0.06341465491989526	True
+claude-haiku+claude-haiku_20261126-132413-15324	paper_3	Haiku + Haiku checker	opioids	True	True	1.156	0.01794342097467394	0.8588757425099588	True	0.0034542348680875745	True
+claude-haiku+claude-haiku_20261126-132413-15324	paper_3	Haiku + Haiku checker	antithrombotic	True	True	0.755	0.017315601187854912	0.7520135214922895	True	0.03257617043461275	True
+claude-haiku+claude-haiku_20261126-132413-15324	paper_3	Haiku + Haiku checker	thyroid	True	True	0.962	0.025005864738367592	0.7110964783666998	True	0.023134575401656934	True
+claude-haiku+claude-haiku_20261126-132413-15324	paper_3	Haiku + Haiku checker	statins	True	False	0.932	0.007762423089922588	0.6856994155968084	True	0.01912916990899524	True
+claude-haiku+claude-haiku_20261126-132413-15324	paper_3	Haiku + Haiku checker	diabetes	True	False	0.965	0.0007369604786979997	0.7530022149205251	True	0.006198366952338993	True
+claude-haiku+claude-sonnet-5_20261126-143832-22119	paper_3	Haiku + Sonnet checker	salicylic	True	False	0.849702	1.8759084191577458e-07	1.0000174630229552	True	0.08687465390789667	True
+claude-haiku+claude-sonnet-5_20261126-143832-22119	paper_3	Haiku + Sonnet checker	opioids	True	True	1.17693	1.62047633700535e-07	1.0000176540454422	True	0.014489348154220066	True
+claude-haiku+claude-sonnet-5_20261126-143832-22119	paper_3	Haiku + Sonnet checker	antithrombotic	True	True	0.768187	1.573446516967003e-07	1.000019672364123	True	0.015260726591409535	True
+claude-haiku+claude-sonnet-5_20261126-143832-22119	paper_3	Haiku + Sonnet checker	thyroid	True	True	0.938243	3.913618520784423e-07	1.000028131168853	True	0.0018708979748585791	True
+claude-haiku+claude-sonnet-5_20261126-143832-22119	paper_3	Haiku + Sonnet checker	statins	True	False	0.924793	4.62910354465107e-07	1.0000188302344009	True	0.026892055909272294	True
+claude-haiku+claude-sonnet-5_20261126-143832-22119	paper_3	Haiku + Sonnet checker	diabetes	True	True	0.964289	9.86474235284418e-08	1.0000238999389988	True	0.006935426078460521	True
+claude-haiku+claude-sonnet-5_20261126-144436-22947	paper_3	Haiku + Sonnet checker	salicylic	True	True	0.845	0.005549260012313095	1.0014904661158293	True	0.08132558148642549	True
+claude-haiku+claude-sonnet-5_20261126-144436-22947	paper_3	Haiku + Sonnet checker	opioids	True	True	1.1685	0.007188316228083913	0.9100418238060013	True	0.007300869878502453	True
+claude-haiku+claude-sonnet-5_20261126-144436-22947	paper_3	Haiku + Sonnet checker	antithrombotic	True	True	0.7561	0.015859707872655393	0.9491438724761274	True	0.03112027711941323	True
+claude-haiku+claude-sonnet-5_20261126-144436-22947	paper_3	Haiku + Sonnet checker	thyroid	True	False	0.9657	0.02884464104553331	1.1191585637106203	True	0.026973351708822653	True
+claude-haiku+claude-sonnet-5_20261126-144436-22947	paper_3	Haiku + Sonnet checker	statins	True	False	0.9308	0.006474039832467984	0.8709157682082309	True	0.020417553166449845	True
+claude-haiku+claude-sonnet-5_20261126-144436-22947	paper_3	Haiku + Sonnet checker	diabetes	True	False	0.9596	0.004874609894748375	0.9133601274002091	True	0.011809937325785367	True
+claude-sonnet-5+claude-haiku_20261126-143801-22057	paper_3	Sonnet + Haiku checker	salicylic	True	True	0.82	0.03558154711118816	0.9514602932860897	True	0.051293294387550425	True
+claude-sonnet-5+claude-haiku_20261126-143801-22057	paper_3	Sonnet + Haiku checker	opioids	True	True	1.175	0.0016410436287372654	0.9161511700640357	True	0.0128481424778491	True
+claude-sonnet-5+claude-haiku_20261126-143801-22057	paper_3	Sonnet + Haiku checker	antithrombotic	True	True	0.756	0.01599197425734661	0.9497063514604996	True	0.031252543504104446	True
+claude-sonnet-5+claude-haiku_20261126-143801-22057	paper_3	Sonnet + Haiku checker	thyroid	True	False	0.967	0.030189909525955433	1.1060056809653895	True	0.028318620189244775	True
+claude-sonnet-5+claude-haiku_20261126-143801-22057	paper_3	Sonnet + Haiku checker	statins	True	False	0.93	0.005614194551633034	0.8824995046111597	True	0.021277398447284795	True
+claude-sonnet-5+claude-haiku_20261126-143801-22057	paper_3	Sonnet + Haiku checker	diabetes	True	False	0.957	0.0075877494073336715	0.928196603991635	True	0.014523076838370664	True
+claude-sonnet-5+claude-haiku_20261126-144229-22617	paper_3	Sonnet + Haiku checker	salicylic	True	True	0.82	0.03558154711118816	0.9452321255325531	True	0.051293294387550425	True
+claude-sonnet-5+claude-haiku_20261126-144229-22617	paper_3	Sonnet + Haiku checker	opioids	True	True	1.18	0.002605247252713744	0.9201135797899888	True	0.01709443335930011	True
+claude-sonnet-5+claude-haiku_20261126-144229-22617	paper_3	Sonnet + Haiku checker	antithrombotic	True	True	0.76	0.010714917156502857	0.9218301194147785	True	0.025975486403260695	True
+claude-sonnet-5+claude-haiku_20261126-144229-22617	paper_3	Sonnet + Haiku checker	thyroid	True	False	0.97	0.03328748557008961	1.1491981359758414	True	0.031416196233378955	True
+claude-sonnet-5+claude-haiku_20261126-144229-22617	paper_3	Sonnet + Haiku checker	statins	True	False	0.92	0.005196721552582606	0.8793454930695517	True	0.032088314551500435	True
+claude-sonnet-5+claude-haiku_20261126-144229-22617	paper_3	Sonnet + Haiku checker	diabetes	True	False	0.96	0.004457856398406006	0.9618870779339496	True	0.011393183829442998	True
+claude-sonnet-5+claude-sonnet-5_20261126-143548-21680	paper_3	Sonnet + Sonnet checker	salicylic	True	True	0.845	0.005549260012313095	1.0009528266397953	True	0.08132558148642549	True
+claude-sonnet-5+claude-sonnet-5_20261126-143548-21680	paper_3	Sonnet + Sonnet checker	opioids	True	True	1.168	0.007616306818824331	0.9113094166577929	True	0.006872879287762035	True
+claude-sonnet-5+claude-sonnet-5_20261126-143548-21680	paper_3	Sonnet + Sonnet checker	antithrombotic	True	True	0.756	0.01599197425734661	0.9497063514604996	True	0.031252543504104446	True
+claude-sonnet-5+claude-sonnet-5_20261126-143548-21680	paper_3	Sonnet + Sonnet checker	thyroid	True	False	0.966	0.029155248285179097	1.1206223017717318	True	0.02728395894846844	True
+claude-sonnet-5+claude-sonnet-5_20261126-143548-21680	paper_3	Sonnet + Sonnet checker	statins	True	False	0.931	0.006688885681398485	0.8602759952899304	True	0.020202707317519344	True
+claude-sonnet-5+claude-sonnet-5_20261126-143548-21680	paper_3	Sonnet + Sonnet checker	diabetes	True	False	0.96	0.004457856398406006	0.9137410921023569	True	0.011393183829442998	True
+claude-sonnet-5+claude-sonnet-5_20261126-144157-22548	paper_3	Sonnet + Sonnet checker	salicylic	True	True	0.845	0.005549260012313095	1.0009528266397953	True	0.08132558148642549	True
+claude-sonnet-5+claude-sonnet-5_20261126-144157-22548	paper_3	Sonnet + Sonnet checker	opioids	True	True	1.168	0.007616306818824331	0.9113094166577929	True	0.006872879287762035	True
+claude-sonnet-5+claude-sonnet-5_20261126-144157-22548	paper_3	Sonnet + Sonnet checker	antithrombotic	True	True	0.756	0.01599197425734661	0.9497063514604996	True	0.031252543504104446	True
+claude-sonnet-5+claude-sonnet-5_20261126-144157-22548	paper_3	Sonnet + Sonnet checker	thyroid	True	False	0.966	0.029155248285179097	1.1206223017717318	True	0.02728395894846844	True
+claude-sonnet-5+claude-sonnet-5_20261126-144157-22548	paper_3	Sonnet + Sonnet checker	statins	True	False	0.931	0.006688885681398485	0.8602759952899304	True	0.020202707317519344	True
+claude-sonnet-5+claude-sonnet-5_20261126-144157-22548	paper_3	Sonnet + Sonnet checker	diabetes	True	False	0.96	0.004457856398406006	0.9137410921023569	True	0.011393183829442998	True
